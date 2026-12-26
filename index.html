@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f3efe6">
   <title>艺术设计史 · 刷题</title>
-  <link rel="stylesheet"
-    href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+  <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+  <!-- 字体样式的纯地址先写在这里，页面加载完成后再由脚本插入，避免和首屏抢带宽 -->
   <style>
     :root {
       --paper: #f3efe6;
@@ -178,7 +178,6 @@
     }
 
     .mode:hover {
-      transform: translateY(-2px);
       border-color: var(--line-2);
       box-shadow: 0 2px 3px rgba(33, 31, 28, .05), 0 14px 30px -18px rgba(33, 31, 28, .4)
     }
@@ -225,6 +224,126 @@
       opacity: .45;
       cursor: not-allowed;
       transform: none
+    }
+
+    .foot-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: flex-end
+    }
+
+    .fb-note {
+      margin-top: 8px;
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--ink-2, #555)
+    }
+
+    /* ---------- 页面顶部署名 ---------- */
+    .credit {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+      font-size: 11px;
+      letter-spacing: .16em;
+      color: var(--ink-3);
+      margin-bottom: 22px
+    }
+
+    .credit-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: .55
+    }
+
+    /* ---------- 栏目进度 ---------- */
+    .mode-cell {
+      position: relative;
+      display: flex;
+      transition: transform .18s ease
+    }
+
+    .mode-cell .mode {
+      flex: 1
+    }
+
+    .mode-cell:hover {
+      transform: translateY(-2px)
+    }
+
+    .mode-cell.is-dis:hover,
+    .mode-cell.is-dis:hover .mode {
+      transform: none
+    }
+
+    .p-bar {
+      display: block;
+      height: 3px;
+      border-radius: 3px;
+      background: var(--line-2);
+      margin-top: 9px;
+      overflow: hidden
+    }
+
+    .p-bar i {
+      display: block;
+      height: 100%;
+      border-radius: 3px;
+      background: var(--accent)
+    }
+
+    .mode.primary .p-bar {
+      background: rgba(247, 245, 238, .22)
+    }
+
+    .mode.primary .p-bar i {
+      background: #f7f5ee
+    }
+
+    .m-d .p-num {
+      color: var(--accent);
+      font-weight: 600
+    }
+
+    .mode.primary .m-d .p-num {
+      color: #f7f5ee
+    }
+
+    .p-clear {
+      position: absolute;
+      top: 11px;
+      right: 14px;
+      font-size: 11px;
+      line-height: 1;
+      color: var(--ink-3);
+      background: none;
+      border: 0;
+      padding: 4px 6px;
+      border-radius: 6px;
+      letter-spacing: .04em;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--line-2);
+      transition: .16s
+    }
+
+    .p-clear:hover {
+      color: var(--accent);
+      background: rgba(30, 75, 69, .07)
+    }
+
+    .mode.primary~.p-clear {
+      color: rgba(247, 245, 238, .62);
+      text-decoration-color: rgba(247, 245, 238, .3)
+    }
+
+    .mode.primary~.p-clear:hover {
+      color: #f7f5ee;
+      background: rgba(255, 255, 255, .14)
     }
 
     .foot-note {
@@ -353,6 +472,10 @@
       font-weight: 500;
       margin: 0 0 22px;
       letter-spacing: .01em
+    }
+
+    .stem .bw {
+      white-space: nowrap
     }
 
     .stem .blank {
@@ -984,6 +1107,200 @@
       }
     }
 
+    /* ---------- 简答题 ---------- */
+    .hero p+p {
+      margin-top: 4px
+    }
+
+    .modes.one {
+      grid-template-columns: 1fr
+    }
+
+    .mode.wide {
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+      min-height: 0;
+      padding: 20px 20px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f7f3e8 100%)
+    }
+
+    .mode.wide .m-txt {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+      text-align: left
+    }
+
+    .mode.wide .m-txt .m-d {
+      line-height: 1.6
+    }
+
+    .mode.wide .m-go {
+      flex: none;
+      font-size: 12.5px;
+      color: var(--accent);
+      border: 1px solid rgba(30, 75, 69, .3);
+      border-radius: 20px;
+      padding: 6px 14px;
+      letter-spacing: .06em;
+      transition: .16s
+    }
+
+    .mode.wide:hover .m-go {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #f8f6ef
+    }
+
+    .stem.long {
+      font-size: 18.5px;
+      line-height: 1.72
+    }
+
+    .short-input {
+      resize: vertical;
+      min-height: 150px;
+      line-height: 1.8;
+      font-size: 15px
+    }
+
+    .kbd-note {
+      align-self: center;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      letter-spacing: .04em
+    }
+
+    .feedback.open {
+      border-color: #d6e0d4;
+      background: linear-gradient(180deg, #f3f8f2 0%, #fbfdf9 100%)
+    }
+
+    .feedback.open .fb-head {
+      color: var(--accent);
+      letter-spacing: .14em
+    }
+
+    .feedback.open .fb-head::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block
+    }
+
+    .your {
+      border-left: 2px solid var(--line-2);
+      padding: 2px 0 2px 12px;
+      margin-bottom: 15px
+    }
+
+    .your span {
+      display: block;
+      font-size: 11.5px;
+      letter-spacing: .12em;
+      color: var(--ink-3);
+      margin-bottom: 3px
+    }
+
+    .your p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.85;
+      white-space: pre-wrap
+    }
+
+    .ref-para {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.9;
+      color: var(--ink)
+    }
+
+    .ref-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: ref;
+      display: flex;
+      flex-direction: column;
+      gap: 9px
+    }
+
+    .ref-list li {
+      position: relative;
+      padding-left: 24px;
+      font-size: 14px;
+      line-height: 1.88;
+      color: var(--ink)
+    }
+
+    .ref-list li::before {
+      counter-increment: ref;
+      content: counter(ref);
+      position: absolute;
+      left: 0;
+      top: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(30, 75, 69, .1);
+      color: var(--accent);
+      font-size: 10.5px;
+      display: grid;
+      place-items: center;
+      font-family: 'Noto Serif SC', serif
+    }
+
+    .ref-sample {
+      margin-top: 13px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(30, 75, 69, .05);
+      font-size: 13px;
+      line-height: 1.85;
+      color: var(--ink-2)
+    }
+
+    .ref-sample span {
+      color: var(--accent);
+      letter-spacing: .1em;
+      margin-right: 6px
+    }
+
+    .dot.d {
+      background: var(--accent)
+    }
+
+    .cell.done-n {
+      background: var(--accent-soft);
+      border-color: #cbdcd2;
+      color: var(--accent)
+    }
+
+    .open-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      letter-spacing: .16em;
+      color: var(--accent);
+      border: 1px solid rgba(30, 75, 69, .28);
+      border-radius: 20px;
+      padding: 4px 13px;
+      margin-bottom: 14px
+    }
+
+
+    @media (hover:none) {
+
+      .key-hint {
+        display: none
+      }
+    }
+
     @media (max-width:560px) {
       #app {
         padding: 20px 16px 44px
@@ -1027,20 +1344,119 @@
   <script>
     const DATA = [{ "id": 1, "type": "single", "stem": "馆藏记录标明一把椅子的本件制造年代，能据此直接确定什么？", "options": [{ "k": "A", "text": "该椅型首次构思年代" }, { "k": "B", "text": "该件实物的制造时间" }, { "k": "C", "text": "设计运动成立时间" }, { "k": "D", "text": "所有同型椅的年代" }], "answer": ["B"], "answerRaw": "B", "explain": "该件实物的制造时间。设计时间和单件制造时间可能不同。" }, { "id": 2, "type": "single", "stem": "分析设计史时，六维分析中的“语境”主要指什么？", "options": [{ "k": "A", "text": "照片清晰度" }, { "k": "B", "text": "作品售价的数字" }, { "k": "C", "text": "作者姓名的译法" }, { "k": "D", "text": "制作与使用所处的社会文化条件" }], "answer": ["D"], "answerRaw": "D", "explain": "制作与使用所处的社会文化条件。语境说明对象为何在特定条件下形成。" }, { "id": 3, "type": "single", "stem": "龙山文化蛋壳黑陶的薄壁、匀称器形主要与哪种制陶技术有关？（）", "options": [{ "k": "A", "text": "轮制成型" }, { "k": "B", "text": "钢板冲压" }, { "k": "C", "text": "玻璃吹制" }, { "k": "D", "text": "失蜡铸造" }], "answer": ["A"], "answerRaw": "A", "explain": "轮制成型。" }, { "id": 4, "type": "single", "stem": "以下哪项最适合作为器物身份核验的起点？", "options": [{ "k": "A", "text": "附馆藏号的收藏机构记录" }, { "k": "B", "text": "无出处的拼图" }, { "k": "C", "text": "只含风格标签的短评" }, { "k": "D", "text": "生成式工具的无引文回答" }], "answer": ["A"], "answerRaw": "A", "explain": "附馆藏号的收藏机构记录。馆藏号可将具体实物与记录对应，但仍需审查记录内容。" }, { "id": 5, "type": "single", "stem": "比较一件蛋壳黑陶与一件较厚重的陶器，哪项最适合用于分析其拿取和使用？", "options": [{ "k": "A", "text": "博物馆灯具型号" }, { "k": "B", "text": "胎壁厚薄、器物重量与握持部位" }, { "k": "C", "text": "图录页面边距" }, { "k": "D", "text": "器物现存价格" }], "answer": ["B"], "answerRaw": "B", "explain": "胎壁厚薄、器物重量与握持部位。厚度、重量及接触位置共同影响拿取和使用。" }, { "id": 6, "type": "single", "stem": "用一张玉琮整体正视照片分析制作过程，哪项还需要查看端面、内孔或检测资料？", "options": [{ "k": "A", "text": "外表能看见的纹样" }, { "k": "B", "text": "照片可见的外轮廓" }, { "k": "C", "text": "内孔的加工痕迹" }, { "k": "D", "text": "图中器物与标签的相对位置" }], "answer": ["C"], "answerRaw": "C", "explain": "内孔的加工痕迹。整体正视照片未必记录内孔和加工痕迹。" }, { "id": 7, "type": "single", "stem": "良渚玉琮常见的基本造型是（   ）。", "options": [{ "k": "A", "text": "通体球形" }, { "k": "B", "text": "外方内圆" }, { "k": "C", "text": "扁平三角" }, { "k": "D", "text": "螺旋管状" }], "answer": ["B"], "answerRaw": "B", "explain": "外方内圆。" }, { "id": 8, "type": "single", "stem": "给良渚古城遗址做一张设计分析图，哪组内容最适合解释聚落尺度的组织？", "options": [{ "k": "A", "text": "水利设施、居住区和地形" }, { "k": "B", "text": "现代展厅票价与人数" }, { "k": "C", "text": "只记录单件玉器纹样" }, { "k": "D", "text": "服装品牌和流行色" }], "answer": ["A"], "answerRaw": "A", "explain": "水利设施、居住区和地形。地形、水利及居住分布可以共同解释聚落组织。" }, { "id": 9, "type": "single", "stem": "两件陶瓷都有彩绘，判断装饰属于釉上还是釉下时，首先看什么？", "options": [{ "k": "A", "text": "器物今日陈列位置" }, { "k": "B", "text": "彩绘层与透明釉层的关系" }, { "k": "C", "text": "纹样使用的颜色数量" }, { "k": "D", "text": "器物名称包含的字数" }], "answer": ["B"], "answerRaw": "B", "explain": "彩绘层与透明釉层的关系。釉上与釉下的区别在于装饰所在层次及相应工艺。" }, { "id": 10, "type": "single", "stem": "研究商周青铜器铭文，最直接有助于了解器物的哪方面信息？（）", "options": [{ "k": "A", "text": "釉色变化" }, { "k": "B", "text": "赏赐、祭祀等历史活动" }, { "k": "C", "text": "窑炉温度" }, { "k": "D", "text": "玻璃配方" }], "answer": ["B"], "answerRaw": "B", "explain": "赏赐、祭祀等历史活动。" }, { "id": 11, "type": "single", "stem": "给一组形制相近但出自不同墓葬的青铜器写比较说明，哪项最有助于判断两组器物的组合差异？", "options": [{ "k": "A", "text": "比较两位摄影师的构图" }, { "k": "B", "text": "使用相同背景拍照" }, { "k": "C", "text": "参照今天的餐具套餐" }, { "k": "D", "text": "原始出土记录与各器类的数量" }], "answer": ["D"], "answerRaw": "D", "explain": "原始出土记录与各器类的数量。出土位置、器类和数量是研究组合的直接资料。" }, { "id": 12, "type": "single", "stem": "成套汉代漆器上的重复色彩和纹样，在使用与陈设方面首先形成了什么？", "options": [{ "k": "A", "text": "统一的器物容量" }, { "k": "B", "text": "欧洲金属器的产地信息" }, { "k": "C", "text": "视觉识别与整组器物的关联" }, { "k": "D", "text": "烧制瓷釉的窑温记录" }], "answer": ["C"], "answerRaw": "C", "explain": "视觉识别与整组器物的关联。重复的色彩和纹样有助于识别配套关系。" }, { "id": 13, "type": "single", "stem": "宋代以白瓷著称的窑口是（   ）。", "options": [{ "k": "A", "text": "龙泉窑" }, { "k": "B", "text": "越窑" }, { "k": "C", "text": "定窑" }, { "k": "D", "text": "建窑" }], "answer": ["C"], "answerRaw": "C", "explain": "定窑。" }, { "id": 14, "type": "single", "stem": "二方连续纹样的基本组织特点是？", "options": [{ "k": "A", "text": "围绕一点只排列一次" }, { "k": "B", "text": "在相对的两个方向连续展开" }, { "k": "C", "text": "只能用于青铜器" }, { "k": "D", "text": "必须没有重复单元" }], "answer": ["B"], "answerRaw": "B", "explain": "在相对的两个方向连续展开。二方连续是组织方式，不限某种材料。" }, { "id": 15, "type": "single", "stem": "四方连续纹样更适于描述哪种组织？", "options": [{ "k": "A", "text": "单个独立纹章" }, { "k": "B", "text": "仅沿器口一圈排列" }, { "k": "C", "text": "只在一条线两端延伸" }, { "k": "D", "text": "重复单元向平面多个方向连续扩展" }], "answer": ["D"], "answerRaw": "D", "explain": "重复单元向平面多个方向连续扩展。与只沿带状方向延伸的二方连续相区别。" }, { "id": 16, "type": "single", "stem": "青花瓷蓝色纹饰所使用的主要呈色原料是（   ）。", "options": [{ "k": "A", "text": "铁料" }, { "k": "B", "text": "钴料" }, { "k": "C", "text": "金料" }, { "k": "D", "text": "银料" }], "answer": ["B"], "answerRaw": "B", "explain": "钴料。" }, { "id": 17, "type": "single", "stem": "理解传统吉祥纹样时，应首先避免哪种做法？", "options": [{ "k": "A", "text": "把同一题材在所有时期的含义认定为完全相同" }, { "k": "B", "text": "结合器物用途" }, { "k": "C", "text": "核对时代材料" }, { "k": "D", "text": "观察组合和使用位置" }], "answer": ["A"], "answerRaw": "A", "explain": "把同一题材在所有时期的含义认定为完全相同。寓意需要具体图式、语境和文献支撑。" }, { "id": 18, "type": "single", "stem": "绘制一座传统合院的空间分析图，若要说明住户如何从街巷到达内院，应优先用什么资料？", "options": [{ "k": "A", "text": "屋面瓦片的颜色样本" }, { "k": "B", "text": "建筑旁的单张树木照片" }, { "k": "C", "text": "家具用材清单" }, { "k": "D", "text": "从街巷、门道到各院落的连续平面" }], "answer": ["D"], "answerRaw": "D", "explain": "从街巷、门道到各院落的连续平面。连续平面能呈现出入口、院落与穿行路径的关系。" }, { "id": 19, "type": "single", "stem": "理解宋代材分制，应重点把握什么？", "options": [{ "k": "A", "text": "以颜料颜色划分工匠" }, { "k": "B", "text": "用统一构件模数协调尺寸关系" }, { "k": "C", "text": "只记录园林植物" }, { "k": "D", "text": "取消工匠经验" }], "answer": ["B"], "answerRaw": "B", "explain": "用统一构件模数协调尺寸关系。其核心是营造尺度和构件关系的制度化。" }, { "id": 20, "type": "single", "stem": "长信宫灯的中空衣袖与灯体相连，体现了（   ）。", "options": [{ "k": "A", "text": "造型与烟气通道整合" }, { "k": "B", "text": "只增重量" }, { "k": "C", "text": "用电照明" }, { "k": "D", "text": "无需清洁维护" }], "answer": ["A"], "answerRaw": "A", "explain": "造型与烟气通道整合。" }, { "id": 21, "type": "single", "stem": "故宫“前朝后寝”主要表现哪种设计关系？", "options": [{ "k": "A", "text": "只有装饰题材差异" }, { "k": "B", "text": "单纯追求面积最大" }, { "k": "C", "text": "朝政礼仪与居住功能的空间分区" }, { "k": "D", "text": "完全随机的院落布局" }], "answer": ["C"], "answerRaw": "C", "explain": "朝政礼仪与居住功能的空间分区。分区与轴线、入口和行进序列共同表达制度。" }, { "id": 22, "type": "single", "stem": "从敦煌同一时期的两幅图像中分别看到高座和低座，最稳妥的判断是？", "options": [{ "k": "A", "text": "高座出自画师当日发明" }, { "k": "B", "text": "当时所有家具高度相同" }, { "k": "C", "text": "某种坐具立即取代了其余家具" }, { "k": "D", "text": "高低坐具存在于所见图像中，实际普及程度仍需其他资料" }], "answer": ["D"], "answerRaw": "D", "explain": "高低坐具存在于所见图像中，实际普及程度仍需其他资料。图像可以展示类型并存的线索，普及程度需另行佐证。" }, { "id": 23, "type": "single", "stem": "中国高型桌椅逐步普及，与下列哪种坐姿的发展关系最密切？", "options": [{ "k": "A", "text": "盘腿坐" }, { "k": "B", "text": "跪坐" }, { "k": "C", "text": "垂足而坐" }, { "k": "D", "text": "蹲坐" }], "answer": ["C"], "answerRaw": "C", "explain": "垂足而坐。" }, { "id": 24, "type": "single", "stem": "“胡床”在家具史中通常指哪类器具？", "options": [{ "k": "A", "text": "固定大型卧床" }, { "k": "B", "text": "墙面装饰板" }, { "k": "C", "text": "折叠坐具" }, { "k": "D", "text": "丝织地毯" }], "answer": ["C"], "answerRaw": "C", "explain": "折叠坐具。须放回历史用语与图像语境。" }, { "id": 25, "type": "single", "stem": "同一类传统坐具具有两种连接结构，判断它们的维修难易应首先记录什么？", "options": [{ "k": "A", "text": "作品在画册中的排序" }, { "k": "B", "text": "图片色彩饱和度" }, { "k": "C", "text": "两件器物的拍卖排名" }, { "k": "D", "text": "构件拆装顺序和损坏件能否单独替换" }], "answer": ["D"], "answerRaw": "D", "explain": "构件拆装顺序和损坏件能否单独替换。维修难易应从连接、可拆性和替换路径判断。" }, { "id": 26, "type": "single", "stem": "早期基督教教堂采用的巴西利卡式布局，其主要空间组织特征是（   ）。", "options": [{ "k": "A", "text": "露天环形看台" }, { "k": "B", "text": "完全没有入口" }, { "k": "C", "text": "地下空间" }, { "k": "D", "text": "中厅与侧廊纵向组织" }], "answer": ["D"], "answerRaw": "D", "explain": "中厅与侧廊纵向组织。" }, { "id": 27, "type": "single", "stem": "借景的核心是？", "options": [{ "k": "A", "text": "把所有园外对象搬入园内" }, { "k": "B", "text": "只使用盆景" }, { "k": "C", "text": "把园外适宜景观纳入园内观看关系" }, { "k": "D", "text": "取消园墙与边界" }], "answer": ["C"], "answerRaw": "C", "explain": "把园外适宜景观纳入园内观看关系。借景以视线和空间组织建立联系。" }, { "id": 28, "type": "single", "stem": "利用门窗边界组织观看画面的手法，更接近？", "options": [{ "k": "A", "text": "框景" }, { "k": "B", "text": "地基加固" }, { "k": "C", "text": "幕墙保温" }, { "k": "D", "text": "器物范铸" }], "answer": ["A"], "answerRaw": "A", "explain": "框景。应从具体视角和边界判断，不只按物件名称判断。" }, { "id": 29, "type": "single", "stem": "把圆明园直接等同于西洋楼的主要问题是？", "options": [{ "k": "A", "text": "忽略平面比例尺" }, { "k": "B", "text": "把局部景区替代整个园林系统" }, { "k": "C", "text": "误认植物品种" }, { "k": "D", "text": "只使用了中文名称" }], "answer": ["B"], "answerRaw": "B", "explain": "把局部景区替代整个园林系统。圆明三园还有大规模中国园林空间。" }, { "id": 30, "type": "single", "stem": "古埃及金字塔的主要功能是（   ）。", "options": [{ "k": "A", "text": "公共剧场" }, { "k": "B", "text": "王室陵墓" }, { "k": "C", "text": "市民浴场" }, { "k": "D", "text": "商品市场" }], "answer": ["B"], "answerRaw": "B", "explain": "王室陵墓。" }, { "id": 31, "type": "single", "stem": "以吉萨建筑群制作一张游览图，哪项最能帮助读者理解单座金字塔与周边建筑之间的联系？", "options": [{ "k": "A", "text": "只给金字塔照片加滤镜" }, { "k": "B", "text": "以现代城市地图替代遗址平面" }, { "k": "C", "text": "只标注参观纪念品商店" }, { "k": "D", "text": "标出建筑在平面上的相对位置与行进路径" }], "answer": ["D"], "answerRaw": "D", "explain": "标出建筑在平面上的相对位置与行进路径。相对位置和路径有助于理解建筑群的组织。" }, { "id": 32, "type": "single", "stem": "比较乌尔塔庙与埃及石质建筑时，哪项最适合解释泥砖建筑的材料适应性？", "options": [{ "k": "A", "text": "两件博物馆藏品的价格" }, { "k": "B", "text": "当代摄影设备的型号" }, { "k": "C", "text": "当地土料、制作条件和防护做法" }, { "k": "D", "text": "现代游客的审美投票" }], "answer": ["C"], "answerRaw": "C", "explain": "当地土料、制作条件和防护做法。材料选择应结合资源、工艺和维护环境分析。" }, { "id": 33, "type": "single", "stem": "与哥特式相比，罗马式教堂较常见的形态特征是（   ）。", "options": [{ "k": "A", "text": "玻璃幕墙" }, { "k": "B", "text": "圆拱与厚墙" }, { "k": "C", "text": "自由曲面钢壳" }, { "k": "D", "text": "悬索屋盖" }], "answer": ["B"], "answerRaw": "B", "explain": "圆拱与厚墙。" }, { "id": 34, "type": "single", "stem": "滚筒印章的基本使用方式是？", "options": [{ "k": "A", "text": "整体悬挂在柱顶" }, { "k": "B", "text": "在软质材料上滚压形成连续印迹" }, { "k": "C", "text": "作为大型水渠桥墩" }, { "k": "D", "text": "用于玻璃吹制" }], "answer": ["B"], "answerRaw": "B", "explain": "在软质材料上滚压形成连续印迹。它与身份、管理及图像重复使用相关。" }, { "id": 35, "type": "single", "stem": "古希腊多立克柱式的一般识别特征是？", "options": [{ "k": "A", "text": "必有涡卷柱头" }, { "k": "B", "text": "柱头为繁密莨苕叶" }, { "k": "C", "text": "只用于玻璃建筑" }, { "k": "D", "text": "柱头较简洁，希腊式通常无独立柱础" }], "answer": ["D"], "answerRaw": "D", "explain": "柱头较简洁，希腊式通常无独立柱础。须区别希腊式与后来的罗马化变体。" }, { "id": 36, "type": "single", "stem": "古罗马万神庙顶部圆形天窗的名称及主要作用是（   ）。", "options": [{ "k": "A", "text": "穹顶圆孔，提供自然采光" }, { "k": "B", "text": "飞扶壁，抵抗侧推力" }, { "k": "C", "text": "柱础，承托柱身" }, { "k": "D", "text": "尖拱，缩小门洞" }], "answer": ["A"], "answerRaw": "A", "explain": "穹顶圆孔，提供自然采光。" }, { "id": 37, "type": "single", "stem": "罗马斗兽场的多层通道和看台入口共同回应的需求主要是？", "options": [{ "k": "A", "text": "让礼拜堂的中心获得天光" }, { "k": "B", "text": "让水流进入城市饮水渠" }, { "k": "C", "text": "组织大量观众进出及分区就座" }, { "k": "D", "text": "向玻璃套色层施釉" }], "answer": ["C"], "answerRaw": "C", "explain": "组织大量观众进出及分区就座。多层通道和入口连接交通与看台分区。" }, { "id": 38, "type": "single", "stem": "观察圣维塔莱教堂内的马赛克时，哪种记录最有助于分析图像与礼仪空间的关系？", "options": [{ "k": "A", "text": "图像所处位置、人物排列和观众视线" }, { "k": "B", "text": "所有图像在照片上的像素尺寸" }, { "k": "C", "text": "现代游客拍照数量" }, { "k": "D", "text": "仅记录鞋子颜色" }], "answer": ["A"], "answerRaw": "A", "explain": "图像所处位置、人物排列和观众视线。人物、壁面位置和观看方式共同参与礼仪表达。" }, { "id": 39, "type": "single", "stem": "18世纪新古典主义建筑经常借鉴的形式资源是（   ）。", "options": [{ "k": "A", "text": "古希腊、古罗马建筑" }, { "k": "B", "text": "机器零件" }, { "k": "C", "text": "史前洞穴" }, { "k": "D", "text": "太空舱" }], "answer": ["A"], "answerRaw": "A", "explain": "古希腊、古罗马建筑。" }, { "id": 40, "type": "single", "stem": "一份建筑分析图把飞扶壁与柱础混为一谈。应优先检查什么以修正标注？", "options": [{ "k": "A", "text": "屋顶的装饰题材" }, { "k": "B", "text": "窗玻璃的颜色" }, { "k": "C", "text": "外侧支撑与墙体之间的传力位置" }, { "k": "D", "text": "地板图案的重复次数" }], "answer": ["C"], "answerRaw": "C", "explain": "外侧支撑与墙体之间的传力位置。飞扶壁在主体外侧承接侧向推力，柱础位于柱底。" }, { "id": 41, "type": "single", "stem": "为什么比较两座中世纪教堂的采光时需要同时看剖面和现场照片？", "options": [{ "k": "A", "text": "剖面显示空间高度和开口位置，照片记录实际光线效果" }, { "k": "B", "text": "它们可以代替全部史料" }, { "k": "C", "text": "照片能证明每片玻璃的生产年份" }, { "k": "D", "text": "剖面标出的所有照度恒定不变" }], "answer": ["A"], "answerRaw": "A", "explain": "剖面显示空间高度和开口位置，照片记录实际光线效果。两种材料分别提供构造关系和可见的光线状态。" }, { "id": 42, "type": "single", "stem": "韦奇伍德的陶瓷实践可帮助理解古典题材如何进入工业化时期的消费。哪项研究资料最适合说明这种联系？", "options": [{ "k": "A", "text": "只看纪念品售价" }, { "k": "B", "text": "用古罗马遗址门票替代产品资料" }, { "k": "C", "text": "只依据当代家居照片" }, { "k": "D", "text": "工厂产品目录与同类器物的制作资料" }], "answer": ["D"], "answerRaw": "D", "explain": "工厂产品目录与同类器物的制作资料。目录与工艺资料有助于联系题材、制造和市场。" }, { "id": 43, "type": "single", "stem": "1851年伦敦水晶宫体现工业化建造的重要方式是（   ）。", "options": [{ "k": "A", "text": "整体石雕" }, { "k": "B", "text": "完全依赖现场砌砖" }, { "k": "C", "text": "预制构件与模块化装配" }, { "k": "D", "text": "混凝土整体浇筑" }], "answer": ["C"], "answerRaw": "C", "explain": "预制构件与模块化装配。" }, { "id": 44, "type": "single", "stem": "解释铁与玻璃在博览会建筑中的分工，哪项说法最准确？", "options": [{ "k": "A", "text": "铁构架承担结构组织，玻璃围护可引入自然光" }, { "k": "B", "text": "玻璃承担全部传力并代替所有铁件" }, { "k": "C", "text": "二者只作色彩装饰" }, { "k": "D", "text": "铁只用于遮挡采光" }], "answer": ["A"], "answerRaw": "A", "explain": "铁构架承担结构组织，玻璃围护可引入自然光。材料分工应结合围护、采光和结构分析。" }, { "id": 45, "type": "single", "stem": "用莫里斯壁纸研究近代室内装饰时，最适合观察什么？", "options": [{ "k": "A", "text": "产品有多少近代钢柱" }, { "k": "B", "text": "图案能否承担建筑整体荷载" }, { "k": "C", "text": "墙面与室外交通流量是否相同" }, { "k": "D", "text": "图案单元如何重复并适应墙面尺度" }], "answer": ["D"], "answerRaw": "D", "explain": "图案单元如何重复并适应墙面尺度。重复单元与墙面观看关系是理解壁纸设计的证据。" }, { "id": 46, "type": "single", "stem": "为威廉·莫里斯设计红屋建筑的建筑师是（   ）。", "options": [{ "k": "A", "text": "格罗皮乌斯" }, { "k": "B", "text": "菲利普·韦布" }, { "k": "C", "text": "彼得·贝伦斯" }, { "k": "D", "text": "提格" }], "answer": ["B"], "answerRaw": "B", "explain": "菲利普·韦布。" }, { "id": 47, "type": "single", "stem": "与巴黎地铁入口相比，分析麦金托什室内设计时更值得留意哪种形式组织？", "options": [{ "k": "A", "text": "混凝土坝体" }, { "k": "B", "text": "哥特教堂的飞扶壁" }, { "k": "C", "text": "绝对禁止线条" }, { "k": "D", "text": "几何网格和细长比例" }], "answer": ["D"], "answerRaw": "D", "explain": "几何网格和细长比例。麦金托什案例可从几何秩序、比例和整体室内设计观察。" }, { "id": 48, "type": "single", "stem": "从施罗德住宅平面观察可以移动的隔断，最适合解释什么？", "options": [{ "k": "A", "text": "墙体如何通过浮雕表现王权" }, { "k": "B", "text": "玻璃瓶如何完成套色" }, { "k": "C", "text": "椅子的原产地如何鉴定" }, { "k": "D", "text": "空间如何根据不同时段的活动重新分隔" }], "answer": ["D"], "answerRaw": "D", "explain": "空间如何根据不同时段的活动重新分隔。活动隔断体现空间组织与居住活动的配合。" }, { "id": 49, "type": "single", "stem": "英国工艺美术运动针对的突出问题是（   ）。", "options": [{ "k": "A", "text": "所有产品都没有装饰" }, { "k": "B", "text": "手工艺从未存在" }, { "k": "C", "text": "工业生产无法制造家具" }, { "k": "D", "text": "部分工业品设计与制作质量低劣" }], "answer": ["D"], "answerRaw": "D", "explain": "部分工业品设计与制作质量低劣。" }, { "id": 50, "type": "single", "stem": "评价一座仅留有模型的先锋主义方案，哪一种结论证据最充分？", "options": [{ "k": "A", "text": "按摄影角度算出实际日使用人数" }, { "k": "B", "text": "以展览人气证明原方案可施工" }, { "k": "C", "text": "按模型分析构成和空间设想，并注明施工可行性仍需验证" }, { "k": "D", "text": "由模型直接断定建成后运营良好" }], "answer": ["C"], "answerRaw": "C", "explain": "按模型分析构成和空间设想，并注明施工可行性仍需验证。模型能够说明设计设想，施工和使用效果需其他证据。" }, { "id": 51, "type": "single", "stem": "观察德绍包豪斯建筑群时，区分教学、工坊和办公空间最适合结合哪一组资料？", "options": [{ "k": "A", "text": "场外交通广告" }, { "k": "B", "text": "平面布局、连通关系与立面开窗" }, { "k": "C", "text": "一张人物肖像" }, { "k": "D", "text": "家具售价和运费" }], "answer": ["B"], "answerRaw": "B", "explain": "平面布局、连通关系与立面开窗。平面和立面有助于说明建筑功能及各部分联系。" }, { "id": 52, "type": "single", "stem": "德雷夫斯在美国工业设计中的代表性关注是？", "options": [{ "k": "A", "text": "只研究皇家纹章" }, { "k": "B", "text": "人的尺度和使用行为" }, { "k": "C", "text": "只复刻古典柱式" }, { "k": "D", "text": "只做历史油画" }], "answer": ["B"], "answerRaw": "B", "explain": "人的尺度和使用行为。人体研究应考虑使用者差异，而非唯一平均人。" }, { "id": 53, "type": "single", "stem": "新艺术运动在德国通常被称为（   ）。", "options": [{ "k": "A", "text": "国际主义" }, { "k": "B", "text": "构成主义" }, { "k": "C", "text": "青年风格" }, { "k": "D", "text": "孟菲斯" }], "answer": ["C"], "answerRaw": "C", "explain": "青年风格。" }, { "id": 54, "type": "single", "stem": "在罗维的产品与企业设计研究中，哪项材料最适合核对形象更新后公众是怎样认识某款产品的？", "options": [{ "k": "A", "text": "只看当代社交媒体点赞数" }, { "k": "B", "text": "同时期新旧广告、销售目录与相关市场记录" }, { "k": "C", "text": "后来的任意产品照片" }, { "k": "D", "text": "一张无出处的回忆插图" }], "answer": ["B"], "answerRaw": "B", "explain": "同时期新旧广告、销售目录与相关市场记录。同期广告与销售资料可用于研究产品形象和传播反响。" }, { "id": 55, "type": "single", "stem": "将沃霍尔的一组商品图像放入美术馆展厅后，哪项最能解释系列陈列的作用？", "options": [{ "k": "A", "text": "重复与排列使观众比较商品形象的变化和一致性" }, { "k": "B", "text": "陈列证明每件原商品销量相同" }, { "k": "C", "text": "作品自动失去所有消费符号" }, { "k": "D", "text": "展墙可以代替图像中的全部信息" }], "answer": ["A"], "answerRaw": "A", "explain": "重复与排列使观众比较商品形象的变化和一致性。陈列在保留商品识别的同时改变了观看条件。" }, { "id": 56, "type": "single", "stem": "红蓝椅的设计者是（   ）。", "options": [{ "k": "A", "text": "雷蒙德·罗维" }, { "k": "B", "text": "威廉·莫里斯" }, { "k": "C", "text": "赫里特·里特维尔德" }, { "k": "D", "text": "阿尔瓦·阿尔托" }], "answer": ["C"], "answerRaw": "C", "explain": "赫里特·里特维尔德。" }, { "id": 57, "type": "single", "stem": "服务设计与只设计一张界面的重要区别是？", "options": [{ "k": "A", "text": "只更换背景颜色" }, { "k": "B", "text": "只决定按钮形状" }, { "k": "C", "text": "关注完整服务过程、触点及后台协作" }, { "k": "D", "text": "不需要研究使用者" }], "answer": ["C"], "answerRaw": "C", "explain": "关注完整服务过程、触点及后台协作。服务体验跨越不同环节和参与者。" }, { "id": 58, "type": "single", "stem": "区分数字孪生与普通三维模型的重要条件之一是？", "options": [{ "k": "A", "text": "模型颜色足够鲜艳" }, { "k": "B", "text": "与现实对象运行数据和反馈建立联系" }, { "k": "C", "text": "不含任何数据" }, { "k": "D", "text": "只有静态效果图" }], "answer": ["B"], "answerRaw": "B", "explain": "与现实对象运行数据和反馈建立联系。仅有逼真模型不足以说明运行中的孪生关系。" }, { "id": 59, "type": "single", "stem": "塔特林的《第三国际纪念塔》模型通常与哪个运动联系起来？", "options": [{ "k": "A", "text": "洛可可" }, { "k": "B", "text": "构成主义" }, { "k": "C", "text": "工艺美术运动" }, { "k": "D", "text": "新古典主义" }], "answer": ["B"], "answerRaw": "B", "explain": "构成主义。" }, { "id": 60, "type": "single", "stem": "Fairphone 4在本课程中主要用于讨论？", "options": [{ "k": "A", "text": "模块化与可维修设计" }, { "k": "B", "text": "古代青铜范铸" }, { "k": "C", "text": "哥特式拱顶" }, { "k": "D", "text": "洛可可纹饰" }], "answer": ["A"], "answerRaw": "A", "explain": "模块化与可维修设计。可维修性涉及结构、备件及维护信息等系统条件。" }, { "id": 61, "type": "single", "stem": "哪种陈述最接近设计批评？", "options": [{ "k": "A", "text": "“我不喜欢，所以一定失败”" }, { "k": "B", "text": "“很贵，所以一定优秀”" }, { "k": "C", "text": "“很有名，所以不用验证”" }, { "k": "D", "text": "说明对象标准和证据后评价其作用与局限" }], "answer": ["D"], "answerRaw": "D", "explain": "说明对象标准和证据后评价其作用与局限。批评需要可说明的判断依据。" }, { "id": 62, "type": "single", "stem": "波普艺术常从下列哪一领域获取图像资源？", "options": [{ "k": "A", "text": "广告、漫画与消费品" }, { "k": "B", "text": "只有宗教壁画" }, { "k": "C", "text": "只有古典柱式" }, { "k": "D", "text": "只有史前岩画" }], "answer": ["A"], "answerRaw": "A", "explain": "广告、漫画与消费品。" }, { "id": 63, "type": "single", "stem": "市场性评价可以直接证明哪一项？", "options": [{ "k": "A", "text": "公众一定没有受到排斥" }, { "k": "B", "text": "某产品在特定价格与需求条件下的市场表现" }, { "k": "C", "text": "环境影响必然最低" }, { "k": "D", "text": "所有用户都操作舒适" }], "answer": ["B"], "answerRaw": "B", "explain": "某产品在特定价格与需求条件下的市场表现。市场成功不能自动替代安全、公平或环境评价。" }, { "id": 64, "type": "single", "stem": "女性主义设计批评的重要问题包括？", "options": [{ "k": "A", "text": "只评价女性设计师的家具" }, { "k": "B", "text": "排除材料与生产" }, { "k": "C", "text": "作者可见性、劳动分工和身体角色预设" }, { "k": "D", "text": "只判断颜色是否柔和" }], "answer": ["C"], "answerRaw": "C", "explain": "作者可见性、劳动分工和身体角色预设。其问题范围超出单一作者性别或某种外观。" }, { "id": 65, "type": "single", "stem": "下列人物与案例的对应，哪项正确？", "options": [{ "k": "A", "text": "赖特与范斯沃斯住宅" }, { "k": "B", "text": "文丘里与母亲住宅" }, { "k": "C", "text": "密斯与流水别墅" }, { "k": "D", "text": "莫里斯与德绍包豪斯" }], "answer": ["B"], "answerRaw": "B", "explain": "文丘里与母亲住宅。应区分赖特、密斯、文丘里和格罗彼乌斯等人的实践。" }, { "id": 66, "type": "single", "stem": "巴塞罗那椅最初与下列哪一建筑项目相关？", "options": [{ "k": "A", "text": "朗香教堂" }, { "k": "B", "text": "巴黎歌剧院" }, { "k": "C", "text": "水晶宫" }, { "k": "D", "text": "巴塞罗那国际博览会德国馆" }], "answer": ["D"], "answerRaw": "D", "explain": "巴塞罗那国际博览会德国馆。" }, { "id": 67, "type": "single", "stem": "利希滕斯坦作品中常见的漫画与商业印刷语言包括？", "options": [{ "k": "A", "text": "网点、轮廓与夸张文字" }, { "k": "B", "text": "青铜器范线" }, { "k": "C", "text": "全部以木雕柱式构成" }, { "k": "D", "text": "取消一切大众图像" }], "answer": ["A"], "answerRaw": "A", "explain": "网点、轮廓与夸张文字。Whaam!等作品转译了漫画语言与印刷视觉效果。" }, { "id": 68, "type": "single", "stem": "比较传统木构和水晶宫时，最有意义的问题是？", "options": [{ "k": "A", "text": "哪座建筑照片更饱和" }, { "k": "B", "text": "哪座建筑名字更短" }, { "k": "C", "text": "部件、尺度与装配怎样组织整体" }, { "k": "D", "text": "谁更适合所有时代" }], "answer": ["C"], "answerRaw": "C", "explain": "部件、尺度与装配怎样组织整体。同一问题能建立材料和生产制度之间的可比关系。" }, { "id": 69, "type": "multi", "stem": "两篇网文都给出同一器物年代，哪些做法有助于判断它们能否作为两份独立证据？", "options": [{ "k": "A", "text": "核对是否转引同一个馆藏页面" }, { "k": "B", "text": "追查各自引文及原始记录" }, { "k": "C", "text": "因网页域名不同便直接认定彼此独立" }, { "k": "D", "text": "辨认是否研究的是同一件实物" }], "answer": ["A", "B", "D"], "answerRaw": "ABD", "explain": "核对是否转引同一个馆藏页面、追查各自引文及原始记录、辨认是否研究的是同一件实物。有效的交叉核验需要追查来源链，并确认记录指向同一件实物。" }, { "id": 70, "type": "multi", "stem": "哥特式教堂常见的结构或空间特征包括（   ）。", "options": [{ "k": "A", "text": "尖拱" }, { "k": "B", "text": "肋架拱顶" }, { "k": "C", "text": "以厚重圆拱作为唯一标志" }, { "k": "D", "text": "飞扶壁" }], "answer": ["A", "B", "D"], "answerRaw": "ABD", "explain": "尖拱、肋架拱顶、飞扶壁。" }, { "id": 71, "type": "multi", "stem": "分析舞蹈纹彩陶盆时，哪些论证方式合理？", "options": [{ "k": "A", "text": "描述人物排列节奏" }, { "k": "B", "text": "观察纹样与器口的关系" }, { "k": "C", "text": "把所有舞蹈意义都认定为已证实" }, { "k": "D", "text": "区分可见图像与仪式解释" }], "answer": ["A", "B", "D"], "answerRaw": "ABD", "explain": "描述人物排列节奏、观察纹样与器口的关系、区分可见图像与仪式解释。形式可观察，具体社会意义仍需语境证据。" }, { "id": 72, "type": "multi", "stem": "研究唐代金银器中的跨文化交流，哪些做法可以提高判断的可靠性？", "options": [{ "k": "A", "text": "对照不同地区器物的形制" }, { "k": "B", "text": "比较纹样制作工艺" }, { "k": "C", "text": "核对出土语境及年代" }, { "k": "D", "text": "凭一处花纹直接确定作者国籍" }], "answer": ["A", "B", "C"], "answerRaw": "ABC", "explain": "对照不同地区器物的形制、比较纹样制作工艺、核对出土语境及年代。形制、技术与考古语境需要结合使用。" }, { "id": 73, "type": "multi", "stem": "研究中国古典园林的空间组织时，可关注（   ）。", "options": [{ "k": "A", "text": "山水、建筑与植物" }, { "k": "B", "text": "视线遮挡与展开" }, { "k": "C", "text": "只看面积大小" }, { "k": "D", "text": "园路与观看顺序" }], "answer": ["A", "B", "D"], "answerRaw": "ABD", "explain": "山水、建筑与植物、视线遮挡与展开、园路与观看顺序。" }, { "id": 74, "type": "multi", "stem": "比较唐代宝相花与早期青铜纹饰，可考察哪些维度？", "options": [{ "k": "A", "text": "对称和重复方式" }, { "k": "B", "text": "图案与器表关系" }, { "k": "C", "text": "材料与制作方法" }, { "k": "D", "text": "只比较现代市场价格" }], "answer": ["A", "B", "C"], "answerRaw": "ABC", "explain": "对称和重复方式、图案与器表关系、材料与制作方法。形式组织、材料及语境比价格更能解释历史差异。" }, { "id": 75, "type": "multi", "stem": "包豪斯教学中具有代表性的学习方式包括（   ）。", "options": [{ "k": "A", "text": "作坊实践" }, { "k": "B", "text": "材料与构成实验" }, { "k": "C", "text": "只临摹古典绘画" }, { "k": "D", "text": "基础课程训练" }], "answer": ["A", "B", "D"], "answerRaw": "ABD", "explain": "作坊实践、材料与构成实验、基础课程训练。" }, { "id": 76, "type": "multi", "stem": "解释古建筑空间秩序可使用哪些证据？", "options": [{ "k": "A", "text": "轴线和院落序列" }, { "k": "B", "text": "屋顶、台基及入口" }, { "k": "C", "text": "只凭旅游宣传口号" }, { "k": "D", "text": "结构和功能分区" }], "answer": ["A", "B", "D"], "answerRaw": "ABD", "explain": "轴线和院落序列、屋顶、台基及入口、结构和功能分区。空间评价需用可见构造与平面证据。" }, { "id": 77, "type": "multi", "stem": "用敦煌壁画研究家具史时，哪些做法合理？", "options": [{ "k": "A", "text": "核对洞窟及图像年代" }, { "k": "B", "text": "区分宗教形象与日常使用证据" }, { "k": "C", "text": "据一幅壁画断定全国已普及" }, { "k": "D", "text": "结合文献及其他图像交叉比对" }], "answer": ["A", "B", "D"], "answerRaw": "ABD", "explain": "核对洞窟及图像年代、区分宗教形象与日常使用证据、结合文献及其他图像交叉比对。图像能提供线索，但传播和普及需要更多证据。" }, { "id": 78, "type": "multi", "stem": "理解中国新石器时代设计的发展，应注意（   ）。", "options": [{ "k": "A", "text": "材料与生活需求影响造物" }, { "k": "B", "text": "各地样式完全同步" }, { "k": "C", "text": "不同地域文化各有特点" }, { "k": "D", "text": "不同文化可能同时存在" }], "answer": ["A", "C", "D"], "answerRaw": "ACD", "explain": "材料与生活需求影响造物、不同地域文化各有特点、不同文化可能同时存在。" }, { "id": 79, "type": "multi", "stem": "哪些记录能帮助判断园门是怎样实现“先藏后露”的？", "options": [{ "k": "A", "text": "入口处的视线遮挡" }, { "k": "B", "text": "沿同一路径的连续照片" }, { "k": "C", "text": "从走近到穿过门洞时的景物变化" }, { "k": "D", "text": "仅凭园名判断所有景物的位置" }], "answer": ["A", "B", "C"], "answerRaw": "ABC", "explain": "入口处的视线遮挡、沿同一路径的连续照片、从走近到穿过门洞时的景物变化。应沿连续游线记录可见范围的变化。" }, { "id": 80, "type": "multi", "stem": "研究一件历史器物的使用方式，可以采用的证据包括（   ）。", "options": [{ "k": "A", "text": "相关出土情境" }, { "k": "B", "text": "仅凭个人想象" }, { "k": "C", "text": "器物的使用痕迹" }, { "k": "D", "text": "同时期图像" }], "answer": ["A", "C", "D"], "answerRaw": "ACD", "explain": "相关出土情境、器物的使用痕迹、同时期图像。" }, { "id": 81, "type": "multi", "stem": "分析古埃及高等级家具，可关注？", "options": [{ "k": "A", "text": "结构与木料" }, { "k": "B", "text": "动物形构件和象征" }, { "k": "C", "text": "委托者及使用语境" }, { "k": "D", "text": "认定所有椅子均供法老专用" }], "answer": ["A", "B", "C"], "answerRaw": "ABC", "explain": "结构与木料、动物形构件和象征、委托者及使用语境。身份与象征应由具体对象记录支持。" }, { "id": 82, "type": "multi", "stem": "分析罗马公共建筑的设计成就，可考察？", "options": [{ "k": "A", "text": "看台通道与疏散" }, { "k": "B", "text": "供水和浴场工程" }, { "k": "C", "text": "拱券穹顶形成的内部空间" }, { "k": "D", "text": "将所有工程都归为单纯表面装饰" }], "answer": ["A", "B", "C"], "answerRaw": "ABC", "explain": "看台通道与疏散、供水和浴场工程、拱券穹顶形成的内部空间。结构、功能和基础设施应结合研究。" }, { "id": 83, "type": "multi", "stem": "评价坐具的使用适宜性，可考察（   ）。", "options": [{ "k": "A", "text": "只看广告知名度" }, { "k": "B", "text": "座面高度与深度" }, { "k": "C", "text": "支承稳定性" }, { "k": "D", "text": "靠背、扶手与动作" }], "answer": ["B", "C", "D"], "answerRaw": "BCD", "explain": "座面高度与深度、支承稳定性、靠背、扶手与动作。" }, { "id": 84, "type": "multi", "stem": "比较巴洛克与洛可可时，哪些角度有效？", "options": [{ "k": "A", "text": "空间尺度与观看方式" }, { "k": "B", "text": "装饰和材料" }, { "k": "C", "text": "宫廷、宗教及室内生活任务" }, { "k": "D", "text": "把全部作品都认定为完全相同" }], "answer": ["A", "B", "C"], "answerRaw": "ABC", "explain": "空间尺度与观看方式、装饰和材料、宫廷、宗教及室内生活任务。两者有关联，但不能取消具体对象的差异。" }, { "id": 85, "type": "multi", "stem": "北欧现代设计中常见的关注点包括（   ）。", "options": [{ "k": "A", "text": "一概拒绝工业生产" }, { "k": "B", "text": "材料触感" }, { "k": "C", "text": "身体舒适" }, { "k": "D", "text": "工艺与量产的协调" }], "answer": ["B", "C", "D"], "answerRaw": "BCD", "explain": "材料触感、身体舒适、工艺与量产的协调。" }, { "id": 86, "type": "multi", "stem": "以罗特列克的商业海报分析街头传播，哪些记录有助于解释远距离识读？", "options": [{ "k": "A", "text": "文字与背景的明暗反差" }, { "k": "B", "text": "人物剪影与字体的相对尺度" }, { "k": "C", "text": "张贴位置和行人可能的观看距离" }, { "k": "D", "text": "只用当代藏品的拍卖成交价" }], "answer": ["A", "B", "C"], "answerRaw": "ABC", "explain": "文字与背景的明暗反差、人物剪影与字体的相对尺度、张贴位置和行人可能的观看距离。海报的阅读条件既取决于版面，也取决于张贴环境。" }, { "id": 87, "type": "multi", "stem": "从布兰特茶滤壶的图像和尺寸记录出发，哪些信息可用来讨论冲泡动作？", "options": [{ "k": "A", "text": "壶把和壶身的相对位置" }, { "k": "B", "text": "壶嘴和倒水方向" }, { "k": "C", "text": "容器与支承面的关系" }, { "k": "D", "text": "用照片确认所有使用者都觉得趁手" }], "answer": ["A", "B", "C"], "answerRaw": "ABC", "explain": "壶把和壶身的相对位置、壶嘴和倒水方向、容器与支承面的关系。可见关系可支持操作分析，实际适用性仍需使用资料。" }, { "id": 88, "type": "multi", "stem": "下列属于美国现代工业设计早期职业设计师的有（   ）。", "options": [{ "k": "A", "text": "雷蒙德·罗维" }, { "k": "B", "text": "亨利·德雷夫斯" }, { "k": "C", "text": "瓦尔特·提格" }, { "k": "D", "text": "达·芬奇" }], "answer": ["A", "B", "C"], "answerRaw": "ABC", "explain": "雷蒙德·罗维、亨利·德雷夫斯、瓦尔特·提格。" }, { "id": 89, "type": "multi", "stem": "比较生产系统和产品界面，哪些信息有助于分析一套收纳系统能否在不同房间中重组？", "options": [{ "k": "A", "text": "构件的规格和连接规则" }, { "k": "B", "text": "支承与安全条件" }, { "k": "C", "text": "使用者的空间尺寸及任务" }, { "k": "D", "text": "设计师以外的名人签名" }], "answer": ["A", "B", "C"], "answerRaw": "ABC", "explain": "构件的规格和连接规则、支承与安全条件、使用者的空间尺寸及任务。构件界面、结构与实际空间共同决定可重组性。" }, { "id": 90, "type": "multi", "stem": "装饰艺术运动的设计中可见的特征包括（   ）。", "options": [{ "k": "A", "text": "几何化图案" }, { "k": "B", "text": "对现代交通与机器意象的借鉴" }, { "k": "C", "text": "多种材料的装饰性组合" }, { "k": "D", "text": "全面取消装饰" }], "answer": ["A", "B", "C"], "answerRaw": "ABC", "explain": "几何化图案、对现代交通与机器意象的借鉴、多种材料的装饰性组合。" }, { "id": 91, "type": "multi", "stem": "区分生成式设计与生成式AI时，哪些认识合理？", "options": [{ "k": "A", "text": "生成式设计可围绕目标约束搜索方案" }, { "k": "B", "text": "输出仍需人工选择和验证" }, { "k": "C", "text": "漂亮图像自动证明可制造" }, { "k": "D", "text": "AI数据选择会影响结果与偏差" }], "answer": ["A", "B", "D"], "answerRaw": "ABD", "explain": "生成式设计可围绕目标约束搜索方案、输出仍需人工选择和验证、AI数据选择会影响结果与偏差。生成、评价和落地是不同环节。" }, { "id": 92, "type": "multi", "stem": "设计师的专业能力可以包括？", "options": [{ "k": "A", "text": "调研与问题界定" }, { "k": "B", "text": "表达、技术和协作" }, { "k": "C", "text": "史料意识与职业伦理" }, { "k": "D", "text": "把销量作为唯一责任标准" }], "answer": ["A", "B", "C"], "answerRaw": "ABC", "explain": "调研与问题界定、表达、技术和协作、史料意识与职业伦理。专业实践需要多种知识和对后果的责任。" }, { "id": 93, "type": "multi", "stem": "国际主义风格建筑中常见的形式倾向包括（   ）。", "options": [{ "k": "A", "text": "规则结构秩序" }, { "k": "B", "text": "少用附加历史装饰" }, { "k": "C", "text": "必须用古典山花" }, { "k": "D", "text": "简洁几何体量" }], "answer": ["A", "B", "D"], "answerRaw": "ABD", "explain": "规则结构秩序、少用附加历史装饰、简洁几何体量。" }, { "id": 94, "type": "multi", "stem": "把作品归入一种设计路径时，哪些依据有效？", "options": [{ "k": "A", "text": "设计者所属语境和自述" }, { "k": "B", "text": "具体形态与制作方式" }, { "k": "C", "text": "作品使用任务和传播记录" }, { "k": "D", "text": "只凭设计师国籍决定全部作品风格" }], "answer": ["A", "B", "C"], "answerRaw": "ABC", "explain": "设计者所属语境和自述、具体形态与制作方式、作品使用任务和传播记录。分类是分析工具，人物或地域并不只有一种风格。" }, { "id": 95, "type": "fill", "stem": "按本课程分析框架，在功能、形式、材料、工艺、象征之外，还应考察作品的________。", "options": [], "answer": ["语境", "使用语境", "社会文化语境"], "answerRaw": "语境／使用语境／社会文化语境。", "explain": "" }, { "id": 96, "type": "fill", "stem": "引用博物馆图像时，用于定位具体藏品的编号通常称为________。", "options": [], "answer": ["馆藏号", "藏品编号"], "answerRaw": "馆藏号／藏品编号。", "explain": "" }, { "id": 97, "type": "fill", "stem": "早期石器制作中，通过敲击石料剥取石片并形成刃口的加工方法称为________。", "options": [], "answer": ["打制（打制法、打制技术）"], "answerRaw": "打制（打制法、打制技术）。", "explain": "" }, { "id": 98, "type": "fill", "stem": "先秦文献中集中记载百工技艺、讨论材料与制作条件的篇章是《________》。", "options": [], "answer": ["考工记"], "answerRaw": "考工记。", "explain": "" }, { "id": 99, "type": "fill", "stem": "新石器时代陶器表面的绘彩装饰与器形结合，通常称为________。", "options": [], "answer": ["彩陶。应区别彩陶与施彩釉陶器"], "answerRaw": "彩陶。应区别彩陶与施彩釉陶器。", "explain": "" }, { "id": 100, "type": "fill", "stem": "以通经断纬的方法表现图像、常用于书画织造的丝织工艺称为________。", "options": [], "answer": ["缂丝/刻丝/克丝/刻色"], "answerRaw": "缂丝/刻丝/克丝/刻色。", "explain": "" }, { "id": 101, "type": "fill", "stem": "将史前遗存按共同特征归纳而成的“仰韶”“马家窑”等名称，属于考古学________的命名。", "options": [], "answer": ["文化"], "answerRaw": "文化。", "explain": "" }, { "id": 102, "type": "fill", "stem": "唐三彩以低温________釉装饰，多种釉色可能在烧成中自然流淌。", "options": [], "answer": ["铅"], "answerRaw": "铅。唐三彩通常归为低温铅釉陶。", "explain": "" }, { "id": 103, "type": "fill", "stem": "商周青铜器制作中，将熔融金属注入预先制成的陶质铸型的方法，通常称为________。", "options": [], "answer": ["范铸（陶范铸造、陶范铸造法）"], "answerRaw": "范铸（陶范铸造、陶范铸造法）。", "explain": "" }, { "id": 104, "type": "fill", "stem": "秦始皇帝陵出土的大型陶塑军阵通常称为________。", "options": [], "answer": ["兵马俑"], "answerRaw": "兵马俑。", "explain": "" }, { "id": 105, "type": "fill", "stem": "比较秦汉________器与唐代金银器时，前者常以胎体髹饰形成表面，后者可见锤揲等金属加工痕迹。", "options": [], "answer": ["漆"], "answerRaw": "漆。", "explain": "" }, { "id": 106, "type": "fill", "stem": "釉里红采用________作为主要呈色元素，烧成条件的控制较为困难。", "options": [], "answer": ["铜"], "answerRaw": "铜。", "explain": "" }, { "id": 107, "type": "fill", "stem": "青铜器上常见的细密回旋几何底纹通常称________纹。", "options": [], "answer": ["云雷纹"], "answerRaw": "云雷纹。", "explain": "" }, { "id": 108, "type": "fill", "stem": "中国传统四神图像中，青龙、白虎、朱雀之外还有________。", "options": [], "answer": ["玄武。寓意须结合具体遗物分析"], "answerRaw": "玄武。寓意须结合具体遗物分析。", "explain": "" }, { "id": 109, "type": "fill", "stem": "北宋《营造法式》的编修者是________。", "options": [], "answer": ["李诫"], "answerRaw": "李诫。", "explain": "" }, { "id": 110, "type": "fill", "stem": "传统合院中，建筑和院落常沿一条主线逐进布置，这条组织空间的主线称为________。", "options": [], "answer": ["中轴线", "中轴"], "answerRaw": "中轴线／中轴。", "explain": "" }, { "id": 111, "type": "fill", "stem": "中国传统建筑中，沿建筑正面相邻两柱轴线之间的距离称为________。", "options": [], "answer": ["开间（面阔方向的一间）"], "answerRaw": "开间（面阔方向的一间）。", "explain": "" }, { "id": 112, "type": "fill", "stem": "明代《天工开物》的作者是________。", "options": [], "answer": ["宋应星"], "answerRaw": "宋应星。", "explain": "" }, { "id": 113, "type": "fill", "stem": "柱头与梁架、檐部之间常见的叠置构件组合称为________。", "options": [], "answer": ["斗拱。其构造和作用随时代与类型变化"], "answerRaw": "斗拱。其构造和作用随时代与类型变化。", "explain": "" }, { "id": 114, "type": "fill", "stem": "以凹凸木构件相互嵌合连接的传统结构通常称为________。", "options": [], "answer": ["榫卯", "榫卯结构"], "answerRaw": "榫卯／榫卯结构。", "explain": "" }, { "id": 115, "type": "fill", "stem": "中国传统漆器所使用的天然涂料主要是从漆树采集的________。", "options": [], "answer": ["生漆"], "answerRaw": "生漆。", "explain": "" }, { "id": 116, "type": "fill", "stem": "明式圈椅中连贯地围合靠背与扶手的弧形构件，通常称为________。", "options": [], "answer": ["椅圈", "弧形椅圈"], "answerRaw": "椅圈／弧形椅圈。", "explain": "" }, { "id": 117, "type": "fill", "stem": "《园冶》的作者是明代造园家________。", "options": [], "answer": ["计成"], "answerRaw": "计成。", "explain": "" }, { "id": 118, "type": "fill", "stem": "利用漏窗使隔墙另一侧的景物若隐若现，这种观看手法通常称为________。", "options": [], "answer": ["漏景"], "answerRaw": "漏景。", "explain": "" }, { "id": 119, "type": "fill", "stem": "将纹样的轮廓和内部构图组织在圆形、方形等特定外轮廓之内，这类纹样称为________。", "options": [], "answer": ["适合纹样"], "answerRaw": "适合纹样。", "explain": "" }, { "id": 120, "type": "fill", "stem": "园林中隔开入口与主要景物的山石或墙体，使人到转折处才逐步看见后景。这种手法通常称为________。", "options": [], "answer": ["障景"], "answerRaw": "障景。", "explain": "" }, { "id": 121, "type": "fill", "stem": "秦汉皇家苑囿以池水和三座仙山组织景观的母题称为“________”。", "options": [], "answer": ["一池三山"], "answerRaw": "一池三山。", "explain": "" }, { "id": 122, "type": "fill", "stem": "以高台层叠组织神圣建筑的乌尔________是两河流域代表案例。", "options": [], "answer": ["塔庙", "金字形神塔"], "answerRaw": "塔庙／金字形神塔。", "explain": "" }, { "id": 123, "type": "fill", "stem": "法国凡尔赛宫园林的兴建与法王________的宫廷活动密切相关。", "options": [], "answer": ["路易十四"], "answerRaw": "路易十四。", "explain": "" }, { "id": 124, "type": "fill", "stem": "便于在湿黏土上反复形成连续图像的两河流域小型印具称为________。", "options": [], "answer": ["滚筒印章", "圆筒印章"], "answerRaw": "滚筒印章／圆筒印章。", "explain": "" }, { "id": 125, "type": "fill", "stem": "古希腊三种主要柱式为多立克、爱奥尼和________。", "options": [], "answer": ["科林斯"], "answerRaw": "科林斯。", "explain": "" }, { "id": 126, "type": "fill", "stem": "新巴比伦伊什塔尔门以色彩鲜明的________作为建筑装饰材料。", "options": [], "answer": ["釉砖/彩釉琉璃砖"], "answerRaw": "釉砖/彩釉琉璃砖。", "explain": "" }, { "id": 127, "type": "fill", "stem": "古罗马用于把水从远处引入城市的线性工程设施称为________，其中有些地段利用拱券架高水渠。", "options": [], "answer": ["输水道（引水渠、输水渠）"], "answerRaw": "输水道（引水渠、输水渠）。", "explain": "" }, { "id": 128, "type": "fill", "stem": "波特兰玻璃瓶的重要工艺特征是套色________玻璃。", "options": [], "answer": ["浮雕", "套色浮雕（整词回答亦可）"], "answerRaw": "浮雕／套色浮雕（整词回答亦可）。", "explain": "" }, { "id": 129, "type": "fill", "stem": "索耐特14号椅的生产主要运用了实木________工艺。", "options": [], "answer": ["弯曲/弯木/蒸汽弯曲"], "answerRaw": "弯曲/弯木/蒸汽弯曲。", "explain": "" }, { "id": 130, "type": "fill", "stem": "中世纪手抄本里常以装饰性的________标明段落开头，帮助读者定位和辨认章节。", "options": [], "answer": ["首字母", "装饰首字母"], "answerRaw": "首字母／装饰首字母。", "explain": "" }, { "id": 131, "type": "fill", "stem": "文艺复兴语境中兼有绘画、构思与设计等含义的意大利语为________。", "options": [], "answer": ["disegno（大小写均可）"], "answerRaw": "disegno（大小写均可）。", "explain": "" }, { "id": 132, "type": "fill", "stem": "哥特式教堂常见的圆形放射状彩色玻璃大窗称为________。", "options": [], "answer": ["玫瑰窗"], "answerRaw": "玫瑰窗。", "explain": "" }, { "id": 133, "type": "fill", "stem": "洛可可装饰常借用贝壳、卷草和不对称的________。", "options": [], "answer": ["曲线"], "answerRaw": "曲线。", "explain": "" }, { "id": 134, "type": "fill", "stem": "19世纪博览会把展品带入公众视野，分析参观者怎样看展时，可沿展厅平面标注主要参观________。", "options": [], "answer": ["动线", "路线", "流线"], "answerRaw": "动线／路线／流线。", "explain": "" }, { "id": 135, "type": "fill", "stem": "1907年成立、推动艺术与工业合作的德国组织是________。", "options": [], "answer": ["德意志制造联盟"], "answerRaw": "德意志制造联盟。", "explain": "" }, { "id": 136, "type": "fill", "stem": "19世纪城市商业高层中，减少传统厚重承重墙限制的结构方向之一，是使用________框架承重。", "options": [], "answer": ["金属", "钢铁", "钢。接受符合具体案例材料的写法"], "answerRaw": "金属／钢铁／钢。接受符合具体案例材料的写法。", "explain": "" }, { "id": 137, "type": "fill", "stem": "1925年国际现代装饰与工业艺术博览会在法国城市________举办，是装饰艺术传播的重要节点。", "options": [], "answer": ["巴黎"], "answerRaw": "巴黎。", "explain": "" }, { "id": 138, "type": "fill", "stem": "在荷兰风格派作品中，红、黄、蓝常被用作________色来组织构成。", "options": [], "answer": ["原", "三原。整词“三原色”亦可"], "answerRaw": "原／三原。整词“三原色”亦可。", "explain": "" }, { "id": 139, "type": "fill", "stem": "迈克尔·索耐特于1859年推出的经典咖啡馆座椅通常称为________椅。", "options": [], "answer": ["14号"], "answerRaw": "14号。", "explain": "" }, { "id": 140, "type": "fill", "stem": "沿坡道和连续空间行进，视野逐步变化。以身体移动安排建筑观看的做法常称为“建筑________”。", "options": [], "answer": ["漫游"], "answerRaw": "漫游。", "explain": "" }, { "id": 141, "type": "fill", "stem": "勒·柯布西耶的“新建筑五点”中，由于承重骨架与外墙分离，建筑外墙可独立安排开窗和构图。这一原则称为________。", "options": [], "answer": ["自由立面"], "answerRaw": "自由立面。", "explain": "" }, { "id": 142, "type": "fill", "stem": "“形式追随功能”这一著名表述与美国建筑师________有关。", "options": [], "answer": ["路易斯·沙利文"], "answerRaw": "路易斯·沙利文。", "explain": "" }, { "id": 143, "type": "fill", "stem": "在文丘里等人对商业建筑的讨论中，建筑主体较普通、主要依靠招牌传递含义的类型称为“装饰的________”。", "options": [], "answer": ["棚屋"], "answerRaw": "棚屋。", "explain": "" }, { "id": 144, "type": "fill", "stem": "沃霍尔以罐头包装为题材的1962年系列作品通常称《________》；这类实践常与________艺术联系起来。", "options": [], "answer": ["金宝汤罐头（可接受通行译名）；波普"], "answerRaw": "金宝汤罐头（可接受通行译名）；波普。", "explain": "" }, { "id": 145, "type": "fill", "stem": "为德国AEG开展建筑、产品与图形传播设计的重要设计师是________。", "options": [], "answer": ["彼得·贝伦斯"], "answerRaw": "彼得·贝伦斯。", "explain": "" }, { "id": 146, "type": "fill", "stem": "英国设计委员会于2004年推出的过程模型通常称为________模型。", "options": [], "answer": ["双钻"], "answerRaw": "双钻。", "explain": "" }, { "id": 147, "type": "fill", "stem": "1972年奥运会上，奥托·艾舍和团队为德国城市________举办的赛事建立了视觉识别和图形符号体系。", "options": [], "answer": ["慕尼黑"], "answerRaw": "慕尼黑。", "explain": "" }, { "id": 148, "type": "fill", "stem": "以“少即乏味”回应“少即是多”的建筑师是________。", "options": [], "answer": ["罗伯特·文丘里"], "answerRaw": "罗伯特·文丘里。", "explain": "" }, { "id": 149, "type": "fill", "stem": "MIT有形媒体小组于2013年展示的可升降实体形状显示研究原型称为________。", "options": [], "answer": ["inFORM（大小写可接受）"], "answerRaw": "inFORM（大小写可接受）。", "explain": "" }, { "id": 150, "type": "fill", "stem": "本课程组织设计批评的三个观察尺度为人文意识、________与________。", "options": [], "answer": ["功能性；市场性"], "answerRaw": "功能性；市场性。", "explain": "" }, { "id": 151, "type": "fill", "stem": "勒·柯布西耶“新建筑五点”中，使底层地面空间开放的做法是底层________。", "options": [], "answer": ["架空"], "answerRaw": "架空。", "explain": "" }, { "id": 152, "type": "fill", "stem": "将可核验陈述、意义分析和价值权重分别说明，就是区分事实、________与价值判断。", "options": [], "answer": ["解释（“推论”在语义明确时亦可接受）"], "answerRaw": "解释（“推论”在语义明确时亦可接受）。", "explain": "" }, { "id": 153, "type": "fill", "stem": "1981年在米兰首次集中展出、以索特萨斯为核心的设计群体是________。", "options": [], "answer": ["孟菲斯"], "answerRaw": "孟菲斯。", "explain": "" }, { "id": 154, "type": "fill", "stem": "比较现代主义家具与后现代家具时，若要将“好用”写成可查证的判断，应该具体说明使用者、操作任务及使用________。", "options": [], "answer": ["情境", "场景", "环境"], "answerRaw": "情境／场景／环境。", "explain": "" }, { "id": 155, "type": "fill", "stem": "把数字生成的图像或信息叠加到使用者所见的真实环境中的技术，称为________，英文缩写为AR。", "options": [], "answer": ["增强现实"], "answerRaw": "增强现实。", "explain": "" }, { "id": 156, "type": "fill", "stem": "分析两座展览建筑的参观体验，可先在平面图上绘制表示观众移动路径的________。", "options": [], "answer": ["动线", "参观动线", "游线"], "answerRaw": "动线／参观动线／游线。", "explain": "" }];
 
-    const TYPE_LABEL = { single: '单项选择', multi: '多项选择', fill: '填空题' };
+    /* ---------- 简答题（不计分，仅作答 + 看参考答案） ---------- */
+    const SHORT = [{ "id": 157, "type": "short", "stem": "比较一手史料与二手研究，并说明怎样处理彼此冲突的信息。", "options": [], "answers": ["1）一手史料如实物、档案、同期照片，二手研究如后来的专著论文，分类取决于研究问题。", "2）核对对象、日期、版本及作者依据。", "3）比较独立证据，注明分歧与待核验项，不以转载次数投票。"] }, { "id": 158, "type": "short", "stem": "比较彩陶、黑陶与玉器的材料和工艺怎样影响形式。", "options": [], "answers": ["1）彩陶利用可塑泥料和绘制纹样组织器表。", "2）黑陶的成型、烧成与表面处理影响厚薄、色泽。", "3）玉器的硬度、切割钻孔和琢磨影响形态，社会功能不能仅凭材料推断。"] }, { "id": 159, "type": "short", "stem": "结合一件彩陶案例，说明器形、纹样与使用方式的关系。", "options": [], "answers": ["1）器形回应容纳、取用等需求。", "2）纹样位置、节奏与器表相协调。", "3）案例名称或文化归属及具体形式描述准确，并解释关系。可举人面鱼纹彩陶盆、马家窑彩陶等，不把推测性用途作为定论。"] }, { "id": 160, "type": "short", "stem": "如何谨慎运用美的历程中的观点解释早期纹样？", "options": [], "answers": ["1）说明形式节奏与群体活动、生活经验的关系是解释视角。", "2）举彩陶连续纹样等可见例子。", "3）区分理论概括和个案考古证据，对图腾、巫术等解释保留条件。"] }, { "id": 161, "type": "short", "stem": "有人说青铜器“纹饰越密，年代就一定越早”。说明这种判定的局限，并提出两种核验途径。", "options": [], "answers": ["指出时期、器类、地域和摹古都会影响纹饰密度。联系可辨识的构造或纹样组织。提出比较可靠出土组合、铭文或同类型器物谱系等至少两种核验途径。"] }, { "id": 162, "type": "short", "stem": "简述从唐三彩到宋瓷、元明清彩绘瓷的设计变化。", "options": [], "answers": ["1）区分低温铅釉陶与瓷器，说明唐三彩色釉及造型。", "2）说明宋瓷比例、釉色、质感等观察方向，不把全部宋瓷说成无纹饰。", "3）联系青花、釉里红、粉彩等说明绘饰、烧成和市场分工变化。"] }, { "id": 163, "type": "short", "stem": "结合一件商周青铜礼器，说明实用功能、装饰与礼制之间的关系。", "options": [], "answers": ["1）说明器类及饮食、盛装或祭祀等用途。", "2）说明纹饰、铭文或形体的具体特点。", "3）据案例解释礼仪、身份或权力表达，避免将所有器物用途绝对化。可举后母戊鼎、四羊方尊等。"] }, { "id": 164, "type": "short", "stem": "如何从纹样组织说明文化传播，而不只按朝代背名称？", "options": [], "answers": ["1）指出题材、构图、边饰等可比较特征。", "2）联系宗教、贸易和工艺传播。", "3）举莲花、卷草或葡萄等例子，区分相似形式与已证明的传播路线。"] }, { "id": 165, "type": "short", "stem": "比较故宫的前朝与后寝，举出两处空间线索说明建筑怎样区分朝仪和居住活动。", "options": [], "answers": ["明确前朝与后寝的主要任务。指出轴线、入口序列、空间尺度或院落分隔等线索。解释动线、开放程度和使用者的关系，结合具体建筑说明。"] }, { "id": 166, "type": "short", "stem": "简述中国传统木构建筑中柱、梁、斗拱的作用及其联系。", "options": [], "answers": ["柱承担竖向支承；梁跨越柱间、承托上部荷载；斗拱在柱头、梁架与檐部等处传递荷载并形成出檐，具体做法随时代类型而异；说明构件协作而非把装饰当唯一功能。"] }, { "id": 167, "type": "short", "stem": "用敦煌壁画和一条同时期文字记录研究高坐具时，分别能读出哪些信息？举例说明两种材料怎样互证。", "options": [], "answers": ["描述图像可以呈现的姿势、靠背、腿足或场景。指出文字可补充称谓、使用情境和可能的身份信息。说明核对年代、术语和宗教图像与日常器具的区别。"] }, { "id": 168, "type": "short", "stem": "如何比较明式与清式家具而避免简单评判？", "options": [], "answers": ["1）比较材料、比例、体量和装饰。", "2）联系具体时期、地域及委托和使用条件。", "3）用同类对象细节支持结论，避免“明皆简、清皆繁”的绝对概括。"] }, { "id": 169, "type": "short", "stem": "简述中国家具由低型向高型发展的过程及其生活方式背景。", "options": [], "answers": ["1）交代席地而坐、低型坐卧器具与案几的联系。", "2）说明垂足坐逐渐传播、高低并存至高型桌椅成熟的过程。", "3）解释身体动作、室内布置及文化交流的影响，不归因为某一人或单一时刻。"] }, { "id": 170, "type": "short", "stem": "解释障景与对景的不同作用。", "options": [], "answers": ["1）障景利用山石、墙体或植物阻挡直视，组织先藏后露。", "2）对景把可观看对象与相应视点联系。", "3）用课内视角说明游线与视线证据，同一空间可能兼有多种手法。"] }, { "id": 171, "type": "short", "stem": "比较古埃及与两河流域的材料选择及建造条件。", "options": [], "answers": ["1）说明石材、泥砖等与资源环境的联系。", "2）比较陵墓、神庙或城门任务。", "3）结合一个埃及与一个西亚案例解释耐久、尺度及表面工艺，避免资源决定论。"] }, { "id": 172, "type": "short", "stem": "结合一个案例，说明巴洛克建筑如何营造戏剧性的空间体验。", "options": [], "answers": ["1）说明动态组织、曲面或轴线等手法。", "2）说明光线、尺度、雕塑或装饰的综合作用。", "3）结合圣彼得广场等具体案例解释观看或行进体验。不要求每一座建筑具有全部特征。"] }, { "id": 173, "type": "short", "stem": "分析卡纳克多柱厅中重复、尺度与行进的作用。", "options": [], "answers": ["1）描述柱列重复和空间层次。", "2）说明尺度、采光与行进方向的联系。", "3）结合宗教礼仪语境解释观看体验，不以“神秘”一词替代分析。"] }, { "id": 174, "type": "short", "stem": "区分爱奥尼与科林斯柱式，并说明只看柱头的局限。", "options": [], "answers": ["1）指出涡卷与莨苕叶等典型柱头区别。", "2）注意柱身、柱础、梁部和比例关系。", "3）结合真实建筑辨识，说明变体和后世引用，不能靠一个构件判定全部年代。"] }, { "id": 175, "type": "short", "stem": "结合两个不同国家的实例，说明新艺术运动既有共性又有差异。", "options": [], "answers": ["共同的装饰革新追求；两个实例的作者、地域与形态准确；比较曲线、几何秩序、材料或空间的异同。可举吉马德与麦金托什；不能一概说该运动拒绝直线或机器生产。"] }, { "id": 176, "type": "short", "stem": "圣萨比娜与圣索菲亚分别怎样组织集体礼仪空间？", "options": [], "answers": ["1）描述圣萨比娜中厅、侧廊和长轴。", "2）描述圣索菲亚穹顶、半穹顶及光线。", "3）比较结构、空间方向与观看体验，避免把它们当作所有教堂的唯一样式。"] }, { "id": 177, "type": "short", "stem": "行会和作坊怎样组织手工业知识的传承？", "options": [], "answers": ["1）学徒、师傅及实践训练。", "2）材料、工具、工序与资格认证相联系。", "3）说明地区行业差异及图册、市场变化，避免将其说成现代大学或全国统一制度。"] }, { "id": 178, "type": "short", "stem": "比较巴洛克和洛可可，并联系清代工艺作跨文化比较。", "options": [], "answers": ["1）概括巴洛克动态空间、戏剧光线等方向。", "2）概括洛可可轻巧、曲线与室内装饰等方向。", "3）对同类清代对象比较材料、题材与委托语境，说明交流和差异而非认定直接同源。"] }, { "id": 179, "type": "short", "stem": "简述美国流线型设计兴起的背景，并说明其价值与局限。", "options": [], "answers": ["1）交代20世纪30年代经济竞争、交通技术与大众市场背景。", "2）解释速度意象、产品整合与商业传播价值。", "3）指出空气动力学作用因产品而异，静态用品的流线外形未必改善性能，并举例。"] }, { "id": 180, "type": "short", "stem": "分析一款莫里斯壁纸的连续组织。说明重复单元、观看距离和室内尺度的关系。", "options": [], "answers": ["准确描述重复单元与连续方式。说明远看整体节奏与近看细节的差异。用具体壁纸图案解释边界、墙面尺度及室内陈设的协调。"] }, { "id": 181, "type": "short", "stem": "选择一件新艺术运动海报和一个新艺术运动建筑入口，说明同类装饰语言怎样因媒介改变。", "options": [], "answers": ["准确说出两件作品及媒介。比较海报的字图层级、视线与建筑入口的构造要求。用线条、材料、观看距离等细节解释转化，作品可来自同一地区。"] }, { "id": 182, "type": "short", "stem": "包豪斯地点分期与校长任期为何要分开记忆？", "options": [], "answers": ["1）地点为魏玛1919—1925、德绍1925—1932、柏林1932—1933。", "2）校长为格罗彼乌斯1919—1928、迈耶1928—1930、密斯1930—1933）。", "3）说明时期交叉及艺术工艺、社会需求、建筑训练等侧重变化，避免机械一一对应。"] }, { "id": 183, "type": "short", "stem": "结合流水别墅，简述赖特有机建筑思想的主要表现。", "options": [], "answers": ["1）说明建筑与场地、地形及自然环境的联系。", "2）描述悬挑、材料或空间连续性等具体手法。", "3）解释这些手法如何影响人与自然的体验，并指出有机并不等于模仿植物外形。"] }, { "id": 184, "type": "short", "stem": "比较现代主义与装饰艺术运动的设计取向。", "options": [], "answers": ["1）共同面对现代技术与生活变化。", "2）前者常突出功能、结构、生产及生活改革，后者常突出几何装饰、材料魅力与都市形象。", "3）用两件案例比较，避免把前者全等于廉价量产、后者全等于手工奢侈。"] }, { "id": 185, "type": "short", "stem": "比较模压胶合板家具与塑料家具在连接部位或人体支撑方面的一项设计差异。", "options": [], "answers": ["说明所选两件对象和材料。描述连接、弯曲或支撑细节。解释这一差异怎样影响受力、使用或维修，避免仅列成型术语。"] }, { "id": 186, "type": "short", "stem": "简述乌尔姆设计教育将科学方法引入设计的主要表现。", "options": [], "answers": ["1）说明对设计过程、研究方法和理性分析的重视。", "2）说明人机工程、系统思维及相关学科的参与。", "3）结合产品或视觉信息系统说明其解决问题的作用，避免简化为“只有一门学科”。"] }, { "id": 187, "type": "short", "stem": "用毕尔巴鄂或阿利耶夫中心说明数字工具与复杂形体的关系。", "options": [], "answers": ["1）描述具体形态与工程任务。", "2）说明建模、构件、结构制造和协作。", "3）指出复杂外形不是软件自动决定，参数化方法也不必生成曲面。"] }, { "id": 188, "type": "short", "stem": "以数字敦煌说明数字文化遗产的价值与边界。", "options": [], "answers": ["1）记录、研究和共享图像资料。", "2）分析远程访问、展示和教育体验。", "3）区分采集、修复推测与复原展示，保留出处、年代和不确定性，不认为数字替身可取消实体保护。"] }, { "id": 189, "type": "short", "stem": "比较设计批评与艺术批评的共同点和关注差异。", "options": [], "answers": ["1）都可分析形式、意义、语境与审美。", "2）设计通常还涉及具体任务、操作、材料工艺与社会后果。", "3）以同一对象或可比对象举例，说明边界会变化，不把艺术断定为没有功能。"] }, { "id": 190, "type": "short", "stem": "说明二战后塑料及成型技术的发展为何会改变家具设计，并举一例。", "options": [], "answers": ["1）说明材料可塑性及成型方式带来的造型条件。", "2）说明批量制造、成本或日常消费的影响。", "3）结合潘顿椅等案例讨论整体形态、工艺与使用，同时说明耐久、触感或环境方面的限制。"] }, { "id": 191, "type": "short", "stem": "为什么设计师的专业知识不能等同于熟练使用软件？", "options": [], "answers": ["1）软件只是表达和生产工具的一部分。", "2）调研、历史理论、材料技术及协作共同支持决策。", "3）结合岗位或真实作品说明判断、验证和伦理责任，避免抽象列技能名。"] }, { "id": 192, "type": "short", "stem": "辨析波普艺术与孟菲斯设计的联系和区别。", "options": [], "answers": ["1）都可关注大众文化、色彩和既有趣味的挑战。", "2）波普艺术涉及图像复制、商品和传媒的艺术转化，孟菲斯是1981年集中展出的设计群体及其产品实验。", "3）用沃霍尔作品与Carlton等比较材料、功能和观看任务，不能因颜色鲜艳就一概归类。"] }, { "id": 193, "type": "short", "stem": "以明式圈椅和北欧现代椅说明“以人为本”为什么仍需具体证据。", "options": [], "answers": ["1）明确两件坐具及构件。", "2）比较尺寸、支撑、姿势和材料触感。", "3）说明不同身体、任务和测试条件，不能从“经典”或地域风格直接得出人人舒适。", "论述题"] }, { "id": 194, "type": "short", "stem": "选择一件有功能争议的产品，说明怎样作出有依据的设计评价。", "options": [], "answers": ["1）明确对象、任务与使用者。", "2）提供具体结构、材料或操作事实。", "3）比较实用、审美、象征和市场目标的得失。", "4）指出证据不足及适用条件，提出可检验的评价而非仅说喜欢与否。"] }, { "id": 195, "type": "short", "stem": "选取两件史前石器，比较刃部和握持部位，再提出一项可以检验其用途的观察或实验。", "options": [], "answers": ["明确两件石器及其时代或出处。描述刃部、表面处理和握持部位。说明材料与制作过程怎样影响操作。提出磨损观察或复原实验，区分可验证的推断与实验局限。"] }, { "id": 196, "type": "short", "stem": "从聚落设计说明早期造物怎样回应自然环境和社会协作。", "options": [], "answers": ["1）明确两处聚落或遗址及其环境。", "2）描述居住或设施形态。", "3）比较防潮、用材、生计、水利与劳动组织等条件。", "4）区分遗址证据和复原推测，不把所有聚落写成相同模式。"] }, { "id": 197, "type": "short", "stem": "结合课堂所学产品，分析有计划废止制如何影响消费、资源使用和设计责任。至少举一个具体案例，并提出改进思路。", "options": [], "answers": ["1）说明技术寿命、功能适用性与审美过时并非同一概念。", "2）交代具体案例及其市场背景。", "3）分析更新动机、企业收益与资源或消费者代价，并提供依据。", "4）提出维修、升级、耐久或回收等针对性方案，论证其条件与局限。不能仅凭外形变化断言厂商蓄意制造故障。", "参考示例：汽车年度款式更新可使仍能正常使用的旧车被认为外观过时，从而刺激换购；这不等同于故意使机械部件损坏。应结合车型或课堂图像说明变化，再讨论耐久设计、零部件供应和维修便利性。"] }, { "id": 198, "type": "short", "stem": "比较两种时代不同的中国工艺品，解释材料工艺与审美变化。", "options": [], "answers": ["1）准确选定两件作品。", "2）分别描述材料与工艺。", "3）联系用途、礼制、宗教、宫廷或市场解释形态差异。", "4）以具体条件评价优点和局限，不把简洁或繁复直接等同优劣。"] }, { "id": 199, "type": "short", "stem": "选择一件传统纹样器物，论述形态、使用位置与象征意义的关系。", "options": [], "answers": ["1）作品身份和图案识别准确。", "2）描述对称、连续或适合器形的关系。", "3）结合时代用途和受众解释意义。", "4）交代文献依据和替代解释，不把今人的谐音理解直接投射到古代。"] }, { "id": 200, "type": "short", "stem": "以一处宫殿或寺院说明建筑如何组织社会行为。", "options": [], "answers": ["1）案例名称、地点和时期正确。", "2）描述入口、院落、轴线等空间事实。", "3）分析礼仪、身份、行进和活动的联系。", "4）结合实际使用评价效果，区分普遍制度与个案例外。"] }, { "id": 201, "type": "short", "stem": "结合两件波普艺术作品，论述大众消费文化如何改变艺术的题材、制作或传播，并评价其对设计的启发。", "options": [], "answers": ["1）作品与作者对应准确。", "2）交代广告、商品或明星图像的语境。", "3）比较复制、重复、拼贴或漫画语言的具体方法。", "4）从传播、文化意义或消费反思评价影响，区分分析与个人喜好。可选沃霍尔与利希滕斯坦作品。", "参考示例：沃霍尔《金宝汤罐头》（1962）以商品包装图像和系列陈列处理消费符号；利希滕斯坦《Whaam!》（1963）借用漫画语言、网点与夸张文字。两者既使用大众图像，也改变其观看语境，不宜一概归结为赞美消费。"] }, { "id": 202, "type": "short", "stem": "博物馆准备同时展出一把交椅和一件条案。请为同一展区拟定展示思路，解释两者为何适合采用不同的摆放和观看方式。", "options": [], "answers": ["准确说明两种家具的类型与可能用途。指出折叠连接、腿足或承托关系等实物细节。对比移动、使用和陈设对展示空间的不同要求。说明保护距离、观察角度和图像补充怎样帮助观众理解设计。"] }, { "id": 203, "type": "short", "stem": "以壁画或绘画家具和一件当代家具说明传统如何转化。", "options": [], "answers": ["1）交代图像来源及当代对象。", "2）描述可比的坐姿、结构或线条。", "3）解释哪些形式保留、哪些因新材料和场景改变。", "4）区分设计者明确引用与研究者形态类比，不以相似证明直接继承。"] }, { "id": 204, "type": "short", "stem": "比较中国私家园林与凡尔赛园林的空间组织。", "options": [], "answers": ["1）选择准确对象与历史范围。", "2）描述水体、轴线、植物和建筑布局。", "3）联系文人园居、宫廷礼仪和观看方式分析差异。", "4）讨论共性与例外，避免用民族性格代替设计证据。"] }, { "id": 205, "type": "short", "stem": "围绕圆明园的展示，讨论遗址保护与数字复原的关系。", "options": [], "answers": ["1）区分遗址、文献和复原图像。", "2）说明具体展示目标与受众。", "3）分析真实性、可逆性、证据程度及教育价值的取舍。", "4）将已知、推定和想象分层说明，不把数字模型自动当作史实。"] }, { "id": 206, "type": "short", "stem": "选择一件明式家具，分析其材料、结构与身体使用之间的关系，并评价其在当代使用中的价值与局限。", "options": [], "answers": ["1）案例名称、时代范围与形态描述准确。", "2）结合构件分析材料和结构。", "3）说明坐姿、动作、尺度或空间适配关系。", "4）结合当代情境评价优点、限制及适用条件。案例可为圈椅、官帽椅或条案，不以笼统的“简洁优美”替代分析。", "参考示例：明式圈椅的弧形椅圈连接靠背与扶手，榫卯及木构件共同形成支承和轮廓；其身体适配仍受座面高度、靠背角度和具体使用者影响，不能把历史经典等同于适合所有人的现代坐具。"] }, { "id": 207, "type": "short", "stem": "以伊什塔尔门说明装饰、制造与施工如何协同。", "options": [], "answers": ["1）明确新巴比伦案例与材料。", "2）描述釉砖、动物浮凸及排列。", "3）分析部件制作、烧造和现场组合的关系。", "4）解释门户、仪式或权力表达，指出单张现状照片的证据边界。"] }, { "id": 208, "type": "short", "stem": "从斗兽场或卡拉卡拉浴场讨论大型空间的功能整合。", "options": [], "answers": ["1）对象及历史语境准确。", "2）描述通道、功能分区或设施。", "3）联系结构、使用流线和维护解释设计。", "4）分析服务对象和社会条件，不直接按现代公共设施标准推断人人平等使用。"] }, { "id": 209, "type": "short", "stem": "结合秦始皇帝陵兵马俑，分析大型造物项目中类型规范与个体差异的关系，并说明与现代工业生产作比较时应注意什么。", "options": [], "answers": ["1）交代案例与不同俑类。", "2）说明部件、工序、分工与类型组织。", "3）用服饰、姿态、面部等差异解释整体秩序与个体变化。", "4）分析古代手工组织与现代机械量产的联系及边界，避免直接等同现代流水线。", "参考示例：兵马俑以不同军种、服饰和姿态构成军阵秩序，部件制作与工序协作支持庞大规模，局部塑造、修整与彩绘又形成差异。这是古代手工业的组织能力，不足以据此断言使用了现代机械流水线。"] }, { "id": 210, "type": "short", "stem": "为一件洛可可家具和一件新古典主义家具撰写并列展签，解释两者的装饰选择如何回应各自的室内使用。", "options": [], "answers": ["交代两件作品及使用背景。分别描述可见构件、材料或装饰。比较观看距离、使用动作与室内陈设任务。以实物证据解释判断，说明样式在具体作品中的变体。"] }, { "id": 211, "type": "short", "stem": "以韦奇伍德或印刷书籍说明手工业设计与工业化的连续和变化。", "options": [], "answers": ["1）对象及工艺材料准确。", "2）说明图纸、模具、分工或重复制作。", "3）分析历史形式、产品质量和市场之间的关系。", "4）解释手工与机器长期并存，避免简单宣布某一年全部转为工业生产。"] }, { "id": 212, "type": "short", "stem": "以水晶宫、14号椅或芝加哥建筑说明工业化如何改变设计。", "options": [], "answers": ["1）案例与基本时代正确。", "2）描述材料、标准部件或结构。", "3）解释制造、运输、装配、城市及市场任务之间的联系。", "4）讨论技术能力与审美社会目标并非自动一致。"] }, { "id": 213, "type": "short", "stem": "讨论工艺美术、新艺术与现代设计之间的继承和批判关系。", "options": [], "answers": ["1）界定各运动的核心问题和时间关系。", "2）提供至少两个代表作品。", "3）比较工艺、装饰、机器与生活改革的立场。", "4）分析成本、量产与社会目标等局限，承认路线重叠和地域差异。"] }, { "id": 214, "type": "short", "stem": "选一座现代主义展馆，说明展陈路径、空间分隔和表面材料如何共同组织观看。再为当代展览提出一项调整。", "options": [], "answers": ["准确交代展馆、年代或作者。用平面和可见材料描述两处空间证据。说明行进、视线及观看距离怎样受到组织。给出与当代受众和展示目标相符的调整，并说明代价。"] }, { "id": 215, "type": "short", "stem": "比较范斯沃斯住宅与流水别墅处理建筑和自然关系的方式，并从实际居住需求出发进行评价。", "options": [], "answers": ["1）两案例的设计者和基本空间描述准确。", "2）分析玻璃围护、架空与景观视线等关系。", "3）分析悬挑、场地、水体与材料等关系。", "4）以具体使用需求比较成就和局限，区分设计意图与实际效果。不以单一风格标签代替空间证据。", "参考示例：密斯的范斯沃斯住宅以钢结构、玻璃围护和架空地板组织景观体验；赖特的流水别墅以悬挑平台、石材和岩石场地建立联系。可比较视线、动线、维护、隐私等具体需求，避免将自然融合仅理解为视觉透明。"] }, { "id": 216, "type": "short", "stem": "结合两个产品或建筑，分析战后设计如何突破单一功能观。", "options": [], "answers": ["1）准确选择并区分有机、波普、系统、后现代等路径。", "2）描述两件作品具体特征。", "3）分析功能、身体、文化、符号和受众的不同权重。", "4）提出有证据的评价，不能仅贴标签或把所有案例归为波普。"] }, { "id": 217, "type": "short", "stem": "为社区共享场景选取一件耐用品，提出一套维护和借用规则，并说明产品设计怎样配合。", "options": [], "answers": ["明确对象、使用群体和服务条件。描述可维修结构、状态标识或部件需求。设计交接、保养及备件流程并说明责任分配。评价参与门槛、资源成本和试用后的检验办法。"] }, { "id": 218, "type": "short", "stem": "比较Aeron椅与Xbox自适应控制器如何理解使用者差异。", "options": [], "answers": ["1）案例及设计任务准确。", "2）描述尺寸调节、透气支撑或外接输入等证据。", "3）分析身体条件、参与、可调整性与场景。", "4）评价价格、配件、学习和维护门槛，不以“智能”标签代替研究。"] }, { "id": 219, "type": "short", "stem": "以萨伏伊别墅和文丘里母亲住宅为例，比较现代主义与后现代主义处理住宅形式及文化表达的不同方式。", "options": [], "answers": ["1）案例与设计者对应准确。", "2）具体说明萨伏伊别墅的空间、结构或建筑语言。", "3）具体说明母亲住宅的山墙意象、立面与内部空间等关系。", "4）比较两者的目标和效果，提出有证据的评价，不将后现代主义概括为单纯增加装饰。", "参考示例：勒·柯布西耶的萨伏伊别墅以底层架空、自由平面及建筑漫游等组织住宅体验；罗伯特·文丘里的母亲住宅以熟悉的住宅意象和复杂的立面、内部关系进行表达。比较应落实到具体空间证据，而非简单判定一方先进、另一方落后。"] }, { "id": 220, "type": "short", "stem": "选择一个智能或AI设计项目，提出包含社会责任的评价方案。", "options": [], "answers": ["1）限定对象、用户和任务。", "2）列明数据、输入输出及人工决策位置。", "3）讨论隐私、偏差、能耗、可及性和生命周期中的相关问题。", "4）提出测试指标、反例及改进条件，区分概念原型与成熟产品。"] }, { "id": 221, "type": "short", "stem": "选择一件当代设计，完成有依据的批评提纲。", "options": [], "answers": ["1）对象、使用者和问题明确。", "2）列出图像、文献或使用证据。", "3）选择并解释评价标准，分析各标准取舍。", "4）区分事实、解释和价值判断，回应反例并指出待验证部分。"] }, { "id": 222, "type": "short", "stem": "以不同年代的两个公共信息设计为例，讨论统一的图形规则如何帮助不同观众找到所需信息。", "options": [], "answers": ["明确两个案例及其任务。描述图形、字体或色彩层级的具体证据。比较语言、场所和受众如何改变统一规则的应用。指出可及性与误读问题，并提出检验方法。"] }, { "id": 223, "type": "short", "stem": "比较中国传统木构与水晶宫的构件组织方式，解释尺寸协调、制作和现场安装的关系。", "options": [], "answers": ["确定一处具体中国木构建筑和水晶宫，交代时期与用途。描述两者的主要构件及连接关系。比较尺度规则、材料与现场组织怎样影响施工。分析手工业营造和工业化装配的可比条件及边界。"] }];
+    DATA.push(...SHORT);
+
+    const TYPE_LABEL = { single: '单项选择', multi: '多项选择', fill: '填空题', short: '简答题' };
+
+    /* ================= 题库索引（启动时建一次，取题 O(1)） ================= */
+    const QMAP = new Map(DATA.map(q => [q.id, q]));
+    const qById = id => QMAP.get(id);
+    const CORE = DATA.filter(q => q.type !== 'short');      // 计分题
+    const OPEN = DATA.filter(q => q.type === 'short');      // 简答题
+    const CORE_IDS = CORE.map(q => q.id);
+    const OPEN_IDS = OPEN.map(q => q.id);
+    const TYPE_IDS = {
+      single: CORE.filter(q => q.type === 'single').map(q => q.id),
+      multi: CORE.filter(q => q.type === 'multi').map(q => q.id),
+      fill: CORE.filter(q => q.type === 'fill').map(q => q.id)
+    };
+    /* 填空题多空：题干有几个空，就把参考答案按 ；切成几组，每组用 ／ 分出可接受的写法。
+       用户按顺序用空格分隔作答。只在启动时算一次。 */
+    const stripNote = s => String(s).replace(/[（(][^）)]*[）)]/g, '').replace(/。$/, '').trim();
+    DATA.forEach(q => {
+      if (q.type !== 'fill') return;
+      const need = (q.stem.match(/_{2,}/g) || []).length;
+      const segs = String(q.answerRaw || '').replace(/。$/, '').split(/[；;]/).map(stripNote).filter(Boolean);
+      if (need > 1 && segs.length === need) {
+        q.blanks = segs.map(seg => seg.split(/[／/]/).map(stripNote).filter(Boolean));
+      }
+    });
+
+    /* 选项乱序：显示顺序与题目数据解耦。显示位置重新标 A–D，
+       但 data-k 与 state.sel / 记录里存的仍是原始字母，所以进度与错题记录不受打乱影响。 */
+    const LETTER = i => String.fromCharCode(65 + i);
+    DATA.forEach(q => {
+      if (q.type !== 'single' && q.type !== 'multi') return;
+      q.optMap = {};
+      q.options.forEach(o => { q.optMap[o.k] = o; });
+    });
+
+    const COUNTS = {
+      single: TYPE_IDS.single.length,
+      multi: TYPE_IDS.multi.length,
+      fill: TYPE_IDS.fill.length,
+      short: OPEN.length
+    };
+
+    shuffleOpts(CORE_IDS);   /* 首屏就先打乱一轮，恢复进度时看到的也是乱序选项 */
+
+    /* ================= 本地存储：错题 + 各栏目进度 ================= */
     const WRONG_KEY = 'artdesign_wrong_v1';
+    const PROG_KEY = 'artdesign_prog_v1';
+    const MODE_LABEL = {
+      seq: '顺序通刷', shuffle: '随机乱序', single: '单项选择题',
+      multi: '多项选择题', fill: '填空题', wrong: '错题重练', short: '简答题练习'
+    };
 
-    function loadWrong() {
+    function readJSON(key, fallback) {
       try {
-        const v = JSON.parse(localStorage.getItem(WRONG_KEY) || '[]');
-        return Array.isArray(v) ? v : [];
-      } catch (e) { return []; }
+        const v = JSON.parse(localStorage.getItem(key));
+        return v == null ? fallback : v;
+      } catch (e) { return fallback; }
     }
-    let wrong = new Set(loadWrong());
-    function saveWrong() {
-      try { localStorage.setItem(WRONG_KEY, JSON.stringify([...wrong])); } catch (e) { }
+    function writeJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { }
     }
 
+    const wrongRaw = readJSON(WRONG_KEY, []);
+    const wrong = new Set(Array.isArray(wrongRaw) ? wrongRaw : []);
+    function saveWrong() { writeJSON(WRONG_KEY, [...wrong]); }
+
+    let prog = (() => {
+      const v = readJSON(PROG_KEY, {});
+      return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+    })();
+    function saveProg() { writeJSON(PROG_KEY, prog); }
+
+    /* 进度校验：题号必须仍在题库里，字段不全或已过期都视为没有进度 */
+    function progOf(mode) {
+      const p = prog[mode];
+      if (!p || !Array.isArray(p.order) || !p.order.length) return null;
+      if (!p.answers || typeof p.answers !== 'object') return null;
+      if (!p.order.every(id => QMAP.has(id))) return null;
+      return p;
+    }
+    function progDone(p) {
+      let n = 0;
+      for (const id of p.order) if (p.answers[id]) n++;
+      return n;
+    }
+    /* 续答落点：优先停在保存位置；该题已作答则跳到第一道没答的题 */
+    function resumeIdx(p) {
+      let i = Math.min(Math.max(0, p.idx || 0), p.order.length - 1);
+      if (p.answers[p.order[i]]) {
+        const f = p.order.findIndex(id => !p.answers[id]);
+        if (f >= 0) i = f;
+      }
+      return i;
+    }
+    function clearProg(mode) { delete prog[mode]; saveProg(); }
+
+    /* 进度写入：内容没变化就跳过，避免每次重渲染都做一次 JSON 序列化 */
+    let progSig = '';
+    function persistProgress() {
+      if (state.mode === 'wrong' || state.mode === 'wrongRetry') return;
+      if (!state.order.length) return;
+      const sig = state.mode + '|' + state.order.length + '|' + state.idx + '|' + Object.keys(state.answers).length;
+      if (sig === progSig) return;
+      progSig = sig;
+      prog[state.mode] = { order: state.order, idx: state.idx, answers: state.answers, ts: Date.now() };
+      saveProg();
+    }
+
+    /* ================= 运行时状态 ================= */
     const state = {
       view: 'home',
       mode: 'seq',
@@ -1053,7 +1469,6 @@
     };
 
     const app = document.getElementById('app');
-    const qById = id => DATA.find(q => q.id === id);
 
     function shuffle(arr) {
       const a = arr.slice();
@@ -1061,56 +1476,109 @@
       return a;
     }
 
+    /* 抽题的同时给每道单选/多选重排选项；同一轮里保持稳定，重新抽题才换一版 */
+    function shuffleOpts(ids) {
+      for (let i = 0; i < ids.length; i++) {
+        const q = QMAP.get(ids[i]);
+        if (!q || (q.type !== 'single' && q.type !== 'multi')) continue;
+        const before = q.perm ? q.perm.join('') : q.options.map(o => o.k).join('');
+        const perm = shuffle(q.options.map(o => o.k));
+        if (perm.length > 1 && perm.join('') === before) perm.push(perm.shift());
+        q.perm = perm;
+      }
+      return ids;
+    }
+
     function buildOrder(mode) {
-      if (mode === 'shuffle') return shuffle(DATA.map(q => q.id));
-      if (mode === 'single') return DATA.filter(q => q.type === 'single').map(q => q.id);
-      if (mode === 'multi') return DATA.filter(q => q.type === 'multi').map(q => q.id);
-      if (mode === 'fill') return DATA.filter(q => q.type === 'fill').map(q => q.id);
-      if (mode === 'wrong') return DATA.filter(q => wrong.has(q.id)).map(q => q.id);
-      return DATA.map(q => q.id);
+      if (mode === 'short') return OPEN_IDS.slice();
+      if (mode === 'single') return shuffleOpts(TYPE_IDS.single.slice());
+      if (mode === 'multi') return shuffleOpts(TYPE_IDS.multi.slice());
+      if (mode === 'fill') return TYPE_IDS.fill.slice();
+      if (mode === 'wrong') return shuffleOpts(CORE_IDS.filter(id => wrong.has(id)));
+      if (mode === 'shuffle') return shuffleOpts(shuffle(CORE_IDS));
+      return shuffleOpts(CORE_IDS.slice());
     }
 
     /* ---------------- 首页 ---------------- */
+    /* 模式卡：有进度时显示已完成数与进度条，并给出「清空」入口 */
+    function cardHTML(k, title, desc, num, extra) {
+      const p = progOf(k);
+      const done = p ? progDone(p) : 0;
+      const pct = p ? Math.round(done / p.order.length * 100) : 0;
+      const full = p && done === p.order.length;
+      const line = p
+        ? `已答 <span class="p-num">${done}</span> / ${p.order.length}${full ? ' · 点此核对' : ` · 第 ${resumeIdx(p) + 1} 题继续`}`
+        : desc;
+      return `
+      <div class="mode-cell${extra && extra.dis ? ' is-dis' : ''}">
+        <button class="mode ${extra && extra.primary ? 'primary' : ''}" data-act="start" data-mode="${k}" ${extra && extra.dis ? 'disabled' : ''}>
+          ${p ? '' : `<span class="m-i">${num}</span>`}
+          <span class="m-t">${title}</span>
+          <span class="m-d">${line}</span>
+          ${p ? `<span class="p-bar"><i style="width:${pct}%"></i></span>` : ''}
+        </button>
+        ${p ? `<button class="p-clear" data-act="clearProgress" data-mode="${k}" title="清空「${MODE_LABEL[k]}」的进度">清空</button>` : ''}
+      </div>`;
+    }
+
     function homeHTML() {
-      const c = { single: 0, multi: 0, fill: 0 };
-      DATA.forEach(q => c[q.type]++);
-      const w = DATA.filter(q => wrong.has(q.id)).length;
-      const modes = [
-        { k: 'seq', t: '顺序通刷', d: `按题号从 001 到 ${String(DATA.length).padStart(3, '0')}`, i: '01', primary: true },
-        { k: 'shuffle', t: '随机乱序', d: '打乱顺序，检验真记忆', i: '02' },
-        { k: 'single', t: '单项选择题', d: `${c.single} 题 · 四选一`, i: '03' },
-        { k: 'multi', t: '多项选择题', d: `${c.multi} 题 · 少选错选均不得分`, i: '04' },
-        { k: 'fill', t: '填空题', d: `${c.fill} 题 · 关键词回想`, i: '05' },
-        { k: 'wrong', t: '错题重练', d: w ? `${w} 题待重做` : '暂无错题记录', i: '06', dis: w === 0 }
-      ];
+      const c = COUNTS;
+      const w = wrong.size;
+      const seqCard = cardHTML('seq', '顺序通刷', `按题号从 001 到 ${String(CORE.length).padStart(3, '0')}`, '01', { primary: true });
+      const rest = [
+        cardHTML('shuffle', '随机乱序', '打乱顺序，检验真记忆', '02'),
+        cardHTML('single', '单项选择题', `${c.single} 题 · 四选一`, '03'),
+        cardHTML('multi', '多项选择题', `${c.multi} 题 · 少选错选均不得分`, '04'),
+        cardHTML('fill', '填空题', `${c.fill} 题 · 关键词回想`, '05'),
+        cardHTML('wrong', '错题重练', w ? `${w} 题待重做` : '暂无错题记录', '06', { dis: w === 0 })
+      ].join('');
+      const ps = progOf('short');
+      const psDone = ps ? progDone(ps) : 0;
+      const psPct = ps ? Math.round(psDone / ps.order.length * 100) : 0;
       return `
   <div class="qa">
+    <div class="credit"><span class="credit-dot"></span>Milky筱涵 提供技术支持</div>
+
     <header class="hero">
       <div class="eyebrow">Question Bank · 复习题库</div>
       <h1>艺术设计史<em> · </em>刷题</h1>
-      <p>单选、多选、填空三类共 ${DATA.length} 题，答完即时判分并记录错题。</p>
-      <p>Milky筱涵 提供技术支持<p>
+      <p>单选、多选、填空三类共 ${CORE.length} 题，答完即时判分并记录错题。</p>
+      <p>简答题 ${c.short} 题另设一栏，只作答、不计分，提交后直接展开参考答案。</p>
       <div class="stat-inline">
         <span><b>${c.single}</b>单项选择</span>
         <span><b>${c.multi}</b>多项选择</span>
         <span><b>${c.fill}</b>填空</span>
+        <span><b>${c.short}</b>简答</span>
         <span><b>${w}</b>错题待重练</span>
       </div>
     </header>
 
-    <div class="section-label"><h2>选择模式</h2><small>键盘 A–D 可直接作答</small></div>
-    <div class="modes">
-      ${modes.map(m => `
-        <button class="mode ${m.primary ? 'primary' : ''}" data-act="start" data-mode="${m.k}" ${m.dis ? 'disabled' : ''}>
-          <span class="m-i">${m.i}</span>
-          <span class="m-t">${m.t}</span>
-          <span class="m-d">${m.d}</span>
-        </button>`).join('')}
+    <div class="section-label"><h2>选择模式</h2><small>计入分数 · 键盘 A–D 可直接作答</small></div>
+    <div class="modes">${seqCard}${rest}</div>
+
+    <div class="section-label"><h2>简答题</h2><small>不计分 · 没有对错</small></div>
+    <div class="modes one">
+      <div class="mode-cell">
+        <button class="mode wide" data-act="start" data-mode="short">
+          <span class="m-txt">
+            <span class="m-t">简答题练习</span>
+            <span class="m-d">${ps
+          ? `已答 <span class="p-num">${psDone}</span> / ${ps.order.length}${psDone === ps.order.length ? ' · 点此核对' : ` · 第 ${resumeIdx(ps) + 1} 题继续`}`
+          : `${c.short} 题 · 自由作答，提交后直接显示参考答案；不判对错、不计分、不进错题本`}</span>
+            ${ps ? `<span class="p-bar"><i style="width:${psPct}%"></i></span>` : ''}
+          </span>
+          <span class="m-go">${ps ? '继续 →' : '开始 →'}</span>
+        </button>
+        ${ps ? `<button class="p-clear" data-act="clearProgress" data-mode="short" title="清空「简答题练习」的进度">清空</button>` : ''}
+      </div>
     </div>
 
     <div class="foot-note">
-      <span>每次开始都会重新发卷；错题记录保存在本机浏览器中。</span>
-      <button class="linkish" data-act="clearWrong">清空错题记录</button>
+      <span>${w ? `有 ${w} 题错题待重练；进度与错题都记在本机浏览器中。` : `暂无错题记录；进度按栏目分别记在本机浏览器中。`}</span>
+      <span class="foot-links">
+        <button class="linkish" data-act="clearAllProg">清空全部进度</button>
+        <button class="linkish" data-act="clearWrong">清空错题记录</button>
+      </span>
     </div>
   </div>`;
     }
@@ -1130,34 +1598,49 @@
       const acc = done ? Math.round(correctCount() / done * 100) : 0;
       const rec = state.answers[q.id];
       const pct = total > 1 ? (state.idx / (total - 1)) * 100 : 100;
+      const isOpen = q.type === 'short';
 
       let body = '';
-      if (q.type === 'fill') {
+      if (isOpen) {
+        body = rec ? '' : `
+      <div class="fill-wrap">
+        <label class="fill-label" for="shortInput">写下你的回答 · 不判对错，提交后立即显示参考答案</label>
+        <textarea id="shortInput" class="fill-input short-input" rows="7" spellcheck="false"
+          placeholder="先用自己的话搭一个回答框架，提交后再对照参考答案补要点…"></textarea>
+        <div class="fill-row"><button class="btn solid" data-act="submit">提交 · 看参考答案</button><span class="kbd-note">Ctrl / ⌘ + Enter</span></div>
+      </div>`;
+      } else if (q.type === 'fill') {
+        const nb = q.blanks ? q.blanks.length : 1;
+        const label = q.blanks
+          ? `本题有 ${nb} 个空，按顺序填写，空与空之间打一个空格（例：答案一 答案二）；空着提交按答错计`
+          : '在下方填写答案（直接提交不加分，空着提交按答错计）';
         body = `
       <div class="fill-wrap">
-        <label class="fill-label" for="fillInput">在下方填写答案（可用 ／ 分隔多个空）</label>
+        <label class="fill-label" for="fillInput">${label}</label>
         <input id="fillInput" class="fill-input" type="text" autocomplete="off" spellcheck="false"
-          placeholder="输入关键词后回车" value="${rec ? esc(rec.value || '') : ''}" ${rec ? 'disabled' : ''}>
+          placeholder="${rec ? '（本题未作答）' : (q.blanks ? '答案一 答案二' : '输入关键词后回车')}" value="${rec ? esc(rec.value || '') : ''}" ${rec ? 'disabled' : ''}>
         ${rec ? '' : `<div class="fill-row"><button class="btn solid" data-act="submit">提交答案</button></div>`}
       </div>`;
       } else {
-        body = `<div class="opts">${q.options.map(o => {
+        const perm = q.perm || q.options.map(o => o.k);
+        body = `<div class="opts">${perm.map((k, di) => {
+          const o = q.optMap[k] || { k, text: '' };
           let cls = 'opt';
           if (rec) {
-            const isAns = q.answer.includes(o.k);
-            const isPick = rec.picked.includes(o.k);
+            const isAns = q.answer.includes(k);
+            const isPick = rec.picked.includes(k);
             if (isAns) cls += ' right';
             else if (isPick) cls += ' wrong';
             if (isPick) cls += ' picked';
-          } else if (state.sel.includes(o.k)) cls += ' sel';
+          } else if (state.sel.includes(k)) cls += ' sel';
           let mark = '';
           if (rec) {
-            if (q.answer.includes(o.k)) mark = '✓';
-            else if (rec.picked.includes(o.k)) mark = '✕';
+            if (q.answer.includes(k)) mark = '✓';
+            else if (rec.picked.includes(k)) mark = '✕';
           }
-          const pickTag = (rec && rec.picked.includes(o.k)) ? '<span class="pick-tag">你选</span>' : '';
-          return `<button class="${cls}" data-act="opt" data-k="${o.k}" ${rec ? 'disabled' : ''}>
-        <span class="badge">${o.k}</span><span class="otext">${o.text}</span><span class="opt-tail">${pickTag}<span class="mark">${mark}</span></span>
+          const pickTag = (rec && rec.picked.includes(k)) ? '<span class="pick-tag">你选</span>' : '';
+          return `<button class="${cls}" data-act="opt" data-k="${k}" ${rec ? 'disabled' : ''}>
+        <span class="badge">${LETTER(di)}</span><span class="otext">${o.text}</span><span class="opt-tail">${pickTag}<span class="mark">${mark}</span></span>
       </button>`;
         }).join('')}</div>`;
         if (q.type === 'multi' && !rec) {
@@ -1166,81 +1649,146 @@
       }
 
       const enter = state.lastQid !== q.id;
+      const chip = isOpen
+        ? `<div class="chip">已答 <b>${done}</b>/${total}</div>`
+        : `<div class="chip">正确率 <b>${acc}%</b></div>`;
+      const last = state.idx === total - 1;
+      const lastLabel = isOpen ? '完成练习' : '查看成绩';
+      const hint = isOpen ? 'Ctrl / ⌘ + Enter 提交 · Enter 下一题'
+        : q.type === 'fill' ? 'Enter 提交 / 下一题'
+          : q.type === 'multi' ? 'A–D 勾选 · Enter 提交' : 'A–D 直接作答 · Enter 下一题';
+
       return `
   <div class="qa ${enter ? 'qa-in' : ''}" data-qid="${q.id}">
     <div class="topbar">
       <button class="icon-btn" data-act="home" title="返回首页">←</button>
       <div class="pg-text"><b>${state.idx + 1}</b> / ${total}</div>
-      <div class="chip">正确率 <b>${acc}%</b></div>
+      ${chip}
       <button class="icon-btn" data-act="drawer" title="答题卡">☰</button>
     </div>
     <div class="progress"><i style="width:${pct}%"></i></div>
 
     <div class="q-meta">
       <span class="tag">${TYPE_LABEL[q.type]}</span>
-      <span class="q-no">题库 NO.${String(q.id).padStart(3, '0')}</span>
+      <span class="q-no">题库 NO.${String(q.id).padStart(3, '0')}${isOpen ? ' · 不计分' : ''}</span>
     </div>
-    <h2 class="stem">${q.stem.replace(/_{3,}/g, '<span class="blank"></span>')}</h2>
+    <h2 class="stem${q.stem.length > 34 ? ' long' : ''}">${q.stem.replace(/_{3,}([。，、；：．.？!！]?)/g, (m, p) => `<span class="bw"><span class="blank"></span>${p}</span>`)}</h2>
     ${body}
-    ${rec ? feedbackHTML(q, rec) : ''}
+    ${rec ? (isOpen ? openAnswerHTML(q, rec) : feedbackHTML(q, rec)) : ''}
 
     <div class="nav">
       <button class="btn ghost" data-act="prev" ${state.idx === 0 ? 'disabled style="opacity:.4"' : ''}>上一题</button>
       <span class="spacer"></span>
-      <span class="key-hint">${q.type === 'fill' ? 'Enter 提交 / 下一题' : 'A–D 选择 · Enter 下一题'}</span>
-      ${state.idx === total - 1
-          ? `<button class="btn solid" data-act="finish">查看成绩</button>`
+      <span class="key-hint">${hint}</span>
+      ${last
+          ? `<button class="btn solid" data-act="finish">${lastLabel}</button>`
           : `<button class="btn solid" data-act="next">下一题 →</button>`}
     </div>
   </div>`;
     }
 
+    /* 填空题参考答案：多空按空格拼成一行，单空原样显示 */
+    function answerText(q) {
+      return q.blanks ? q.blanks.map(b => b[0]).join(' ') : String(q.answerRaw || '').replace(/。$/, '');
+    }
+
     function feedbackHTML(q, rec) {
       const ansTxt = q.type === 'fill'
-        ? esc(q.answerRaw.replace(/。$/, ''))
-        : q.answer.join(q.type === 'multi' ? '、' : '');
+        ? esc(answerText(q))
+        : (q.perm
+          ? q.answer.map(a => { const i = q.perm.indexOf(a); return i < 0 ? a : LETTER(i); }).sort().join(q.type === 'multi' ? '、' : '')
+          : q.answer.join(q.type === 'multi' ? '、' : ''));
       const ok = rec.correct;
       return `
     <div class="feedback ${ok ? 'ok' : 'no'}">
       <div class="fb-head">${ok ? '✓ 回答正确' : '✕ 回答有误'}</div>
+      ${q.type === 'fill' && !rec.value ? '<div class="fb-ans" style="color:var(--ink-3)">本题未作答，按答错计</div>' : ''}
       <div class="fb-ans">正确答案：<b>${ansTxt}</b></div>
+      ${(q.blanks && rec.value && blankTokens(rec.value).length !== q.blanks.length)
+          ? `<div class="fb-note">本题有 ${q.blanks.length} 个空，答案需按顺序用空格分隔（第 1 空与第 2 空之间打一个空格），本次判为答错。</div>` : ''}
       ${q.explain ? `<div class="fb-exp"><span>解析</span>${esc(q.explain)}</div>` : ''}
-      ${(!ok && q.type === 'fill') ? `<div class="override"><button data-act="override">我答的与参考答案同义，算我对</button></div>` : ''}
+      ${(!ok && q.type === 'fill' && rec.value) ? `<div class="override"><button data-act="override">我答的与参考答案同义，算我对</button></div>` : ''}
     </div>`;
+    }
+
+    /* ---------------- 简答题：参考答案 & 结果页 ---------------- */
+    function openAnswerHTML(q, rec) {
+      const all = q.answers || [];
+      const refs = all.filter(a => !a.startsWith('参考示例')).map(a => a.replace(/^\d+）\s*/, ''));
+      const samples = all.filter(a => a.startsWith('参考示例')).map(a => a.replace(/^参考示例：\s*/, ''));
+      const refHTML = refs.length <= 1
+        ? `<p class="ref-para">${esc(refs[0] || '（本题为开放题，言之成理即可。）')}</p>`
+        : `<ol class="ref-list">${refs.map(a => `<li>${esc(a)}</li>`).join('')}</ol>`;
+      return `
+    <div class="feedback open">
+      <div class="fb-head">参考答案</div>
+      ${rec.value ? `<div class="your"><span>你的回答</span><p>${esc(rec.value)}</p></div>` : ''}
+      ${refHTML}
+      ${samples.map(s => `<div class="ref-sample"><span>示例</span>${esc(s)}</div>`).join('')}
+      <div class="fb-exp"><span>说明</span>简答题没有唯一答案，也不计入分数。对照要点检查有没有漏项，能补上的就说明已经掌握。</div>
+    </div>`;
+    }
+
+    function openResultHTML() {
+      const r = state.result;
+      return `
+  <div class="qa">
+    <div class="result-top">
+      <div class="open-tag">简答练习 · 不计分</div>
+      <h2>本轮写下 ${r.done} 条回答</h2>
+      <p>简答题不判对错，参考答案已在每题提交后展开。回看时可以对照要点补全思路。</p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat"><b>${r.done}</b><span>已作答</span></div>
+      <div class="stat"><b>${r.total}</b><span>本轮题量</span></div>
+      <div class="stat"><b>${r.total - r.done}</b><span>未作答</span></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn solid" data-act="reviewOpen">回看本轮参考答案</button>
+      <button class="btn" data-act="restart">再练一轮</button>
+      <button class="btn ghost" data-act="home">返回首页</button>
+    </div>
+  </div>`;
     }
 
     function drawerHTML() {
       const total = state.order.length;
+      const isOpen = state.mode === 'short';
+      const legend = isOpen
+        ? `<span><i class="dot d"></i>已作答 ${answeredCount()}</span>
+        <span><i class="dot n"></i>未作答 ${total - answeredCount()}</span>`
+        : `<span><i class="dot r"></i>答对 ${correctCount()}</span>
+        <span><i class="dot w"></i>答错 ${answeredCount() - correctCount()}</span>
+        <span><i class="dot n"></i>未答 ${total - answeredCount()}</span>`;
       return `
     <div class="mask" data-act="closeDrawer"></div>
     <div class="sheet">
       <div class="sheet-head">
-        <h3>答题卡</h3>
+        <h3>${isOpen ? '练习进度' : '答题卡'}</h3>
         <button class="icon-btn" data-act="closeDrawer">✕</button>
       </div>
-      <div class="sheet-legend">
-        <span><i class="dot r"></i>答对 ${correctCount()}</span>
-        <span><i class="dot w"></i>答错 ${answeredCount() - correctCount()}</span>
-        <span><i class="dot n"></i>未答 ${total - answeredCount()}</span>
-      </div>
+      <div class="sheet-legend">${legend}</div>
       <div class="grid">
         ${state.order.map((id, i) => {
         const r = state.answers[id];
         let cls = 'cell';
-        if (r) cls += r.correct ? ' done-r' : ' done-w';
+        if (r) cls += isOpen ? ' done-n' : (r.correct ? ' done-r' : ' done-w');
         if (i === state.idx) cls += ' cur';
         return `<button class="${cls}" data-act="jump" data-i="${i}">${i + 1}</button>`;
       }).join('')}
       </div>
       <div class="sheet-foot">
         <button class="btn ghost" data-act="closeDrawer">继续答题</button>
-        <button class="btn solid" data-act="finish">交卷看成绩</button>
+        <button class="btn solid" data-act="finish">${isOpen ? '完成练习' : '交卷看成绩'}</button>
       </div>
     </div>`;
     }
 
     /* ---------------- 结果页 ---------------- */
     function resultHTML() {
+      if (state.mode === 'short') return openResultHTML();
       const r = state.result;
       const deg = r.done ? (r.correct / r.done) * 360 : 0;
       const types = ['single', 'multi', 'fill'];
@@ -1295,11 +1843,22 @@
     function render() {
       if (state.view === 'home') app.innerHTML = homeHTML();
       else if (state.view === 'quiz') {
+        if (!qById(state.order[state.idx])) { state.view = 'home'; state.drawer = false; app.innerHTML = homeHTML(); return; }
         app.innerHTML = quizHTML() + (state.drawer ? drawerHTML() : '');
+        persistProgress();
         state.lastQid = state.order[state.idx];
+        const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
         const inp = document.getElementById('fillInput');
-        if (inp && !inp.disabled) { inp.focus(); }
+        if (inp && !inp.disabled && fine) { inp.focus(); }
       } else app.innerHTML = resultHTML();
+    }
+
+    /* 多选勾选态原位同步：避免每点一次选项就重建整页（移动端尤其省一次重排） */
+    function syncSel() {
+      const opts = app.querySelectorAll('.opt');
+      for (let i = 0; i < opts.length; i++) opts[i].classList.toggle('sel', state.sel.includes(opts[i].dataset.k));
+      const sb = app.querySelector('[data-act="submit"]');
+      if (sb) { sb.disabled = !state.sel.length; sb.style.opacity = state.sel.length ? '' : '.5'; }
     }
 
     /* ---------------- 逻辑 ---------------- */
@@ -1310,7 +1869,25 @@
       return String(s || '').toLowerCase()
         .replace(/[\s，。、；;：:,\.（）()“”"'’‘《》〈〉\-－—_／\/\\|]/g, '');
     }
+    const SPACE_SEP = /[\s\u3000]+/;
+    /* 把用户输入拆成按顺序的各空答案：优先空格，其次兼容旧习惯的 ／ ； 、 逗号 */
+    function blankTokens(val) {
+      const s = String(val || '').trim();
+      if (!s) return [];
+      const bySpace = s.split(SPACE_SEP).filter(Boolean);
+      return bySpace.length > 1 ? bySpace : s.split(/[／/；;、,，]+/).map(x => x.trim()).filter(Boolean);
+    }
+    function looseEq(a, b) {
+      const x = norm(a), y = norm(b);
+      if (!x || !y) return false;
+      return x === y || (x.length >= 2 && y.length >= 2 && (x.includes(y) || y.includes(x)));
+    }
     function gradeFill(q, val) {
+      if (q.blanks) {
+        const toks = blankTokens(val);
+        if (toks.length !== q.blanks.length) return false;
+        return q.blanks.every((alts, i) => alts.some(a => looseEq(a, toks[i])));
+      }
       const u = norm(val);
       if (!u) return false;
       const raw = norm(q.answerRaw);
@@ -1336,11 +1913,18 @@
         if (!state.sel.length) return;
         picked = state.sel.slice().sort();
         correct = picked.length === q.answer.length && q.answer.every(a => picked.includes(a));
+      } else if (q.type === 'short') {
+        const ta = document.getElementById('shortInput');
+        value = ta ? ta.value.trim() : '';
+        if (!value) { if (ta) ta.focus(); return; }
+        state.answers[q.id] = { picked: [], correct: null, value, open: true };
+        state.sel = [];
+        render();
+        return;
       } else {
         const inp = document.getElementById('fillInput');
         value = inp ? inp.value.trim() : '';
-        if (!value) { if (inp) inp.focus(); return; }
-        correct = gradeFill(q, value);
+        correct = value ? gradeFill(q, value) : false;   /* 留空提交按答错计 */
       }
       state.answers[q.id] = { picked, correct, value };
       if (correct) wrong.delete(q.id); else wrong.add(q.id);
@@ -1358,12 +1942,13 @@
     function finish() {
       const done = answeredCount();
       const correct = correctCount();
-      const wrongIds = state.order.filter(id => state.answers[id] && !state.answers[id].correct);
+      const wrongIds = state.order.filter(id => state.answers[id] && state.answers[id].correct === false);
       state.result = {
-        done, correct,
+        done, correct, total: state.order.length,
         rate: done ? Math.round(correct / done * 100) : 0,
         wrongCount: wrongIds.length
       };
+      clearProg(state.mode === 'wrongRetry' ? 'wrong' : state.mode);
       state.view = 'result';
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1378,8 +1963,18 @@
       if (act === 'start') {
         if (el.disabled) return;
         state.mode = el.dataset.mode;
-        state.order = buildOrder(state.mode);
-        state.idx = 0; state.answers = {}; state.sel = []; state.drawer = false; state.result = null;
+        state.lastQid = null;
+        state.sel = []; state.drawer = false; state.result = null;
+        const saved = progOf(state.mode);
+        if (saved) {
+          state.order = saved.order.slice();
+          state.answers = saved.answers;
+          state.idx = resumeIdx(saved);
+        } else {
+          state.order = buildOrder(state.mode);
+          if (!state.order.length) return;
+          state.idx = 0; state.answers = {};
+        }
         state.view = 'quiz';
         render();
         window.scrollTo({ top: 0 });
@@ -1393,7 +1988,7 @@
         } else {
           if (state.sel.includes(k)) state.sel = state.sel.filter(x => x !== k);
           else state.sel.push(k);
-          render();
+          syncSel();   /* 只改勾选态，不重建 DOM */
         }
       }
       else if (act === 'submit') { submit(); }
@@ -1407,8 +2002,17 @@
         const rec = state.answers[q.id];
         if (rec) {
           rec.correct = true; rec.override = true;
-          wrong.delete(q.id); saveWrong(); render();
+          wrong.delete(q.id); saveWrong();
+          progSig = '';             /* 答案内容变了，强制写一次进度 */
+          render();
         }
+      }
+      else if (act === 'reviewOpen') {
+        /* 回看时直接落到本轮第一道已作答的题，跳过没写的 */
+        const first = state.order.findIndex(id => state.answers[id]);
+        state.view = 'quiz'; state.idx = Math.max(0, first);
+        state.sel = []; state.drawer = false; state.lastQid = null;
+        render(); window.scrollTo({ top: 0 });
       }
       else if (act === 'drawer') { state.drawer = true; render(); }
       else if (act === 'closeDrawer') { state.drawer = false; render(); }
@@ -1420,14 +2024,30 @@
         state.view = 'home'; state.drawer = false; render(); window.scrollTo({ top: 0 });
       }
       else if (act === 'restart') {
-        state.order = (state.mode === 'wrongRetry' || state.mode === 'wrong')
-          ? (state.order.length ? state.order.slice() : buildOrder('wrong'))
-          : buildOrder(state.mode);
+        const m = (state.mode === 'wrong' || state.mode === 'wrongRetry') ? 'wrong' : state.mode;
+        state.order = buildOrder(m);
+        if (!state.order.length) { state.view = 'home'; state.drawer = false; render(); window.scrollTo({ top: 0 }); return; }
         state.idx = 0; state.answers = {}; state.sel = []; state.result = null;
         state.view = 'quiz'; render(); window.scrollTo({ top: 0 });
       }
+      else if (act === 'clearProgress') {
+        const mode = el.dataset.mode;
+        if (!progOf(mode)) return;
+        if (confirm('清空「' + (MODE_LABEL[mode] || mode) + '」的作答进度？错题记录不受影响。')) {
+          clearProg(mode);
+          render();
+        }
+      }
+      else if (act === 'clearAllProg') {
+        if (!Object.keys(prog).length) return;
+        if (confirm('清空所有栏目的作答进度？错题记录不受影响。')) {
+          prog = {};
+          saveProg();
+          render();
+        }
+      }
       else if (act === 'retryWrong') {
-        const ids = state.order.filter(id => state.answers[id] && !state.answers[id].correct);
+        const ids = state.order.filter(id => state.answers[id] && state.answers[id].correct === false);
         if (!ids.length) return;
         state.mode = 'wrongRetry';
         state.order = ids;
@@ -1435,12 +2055,24 @@
         state.view = 'quiz'; render(); window.scrollTo({ top: 0 });
       }
       else if (act === 'clearWrong') {
-        if (wrong.size === 0) return;
-        if (confirm('确定清空所有错题记录？')) { wrong = new Set(); saveWrong(); render(); }
+        if (!wrong.size) return;
+        if (confirm('确定清空全部错题记录？此操作不可撤销。')) {
+          wrong.clear();
+          saveWrong();
+          render();
+        }
       }
     });
 
     document.addEventListener('keydown', e => {
+      /* 中文输入法组字中的 Enter / 方向键属于选词，不能当作提交或翻页 */
+      if (e.isComposing || e.keyCode === 229) return;
+      /* Esc：先关答题卡，再退回首页 */
+      if (e.key === 'Escape') {
+        if (state.drawer) { state.drawer = false; render(); }
+        else if (state.view === 'quiz') { state.view = 'home'; render(); window.scrollTo({ top: 0 }); }
+        return;
+      }
       if (state.view !== 'quiz' || state.drawer) return;
       const q = qById(state.order[state.idx]);
       const rec = state.answers[q.id];
@@ -1449,6 +2081,7 @@
 
       if (e.key === 'Enter') {
         if (rec) { e.preventDefault(); if (state.idx === state.order.length - 1) finish(); else goNext(); return; }
+        if (q.type === 'short' && inField && !(e.ctrlKey || e.metaKey)) return;
         if (inField || q.type !== 'fill') { e.preventDefault(); submit(); }
         return;
       }
@@ -1456,7 +2089,9 @@
       const k = e.key.toUpperCase();
       if (q.type !== 'fill' && !rec) {
         if (['A', 'B', 'C', 'D'].includes(k) || ['1', '2', '3', '4'].includes(k)) {
-          const opt = ['A', 'B', 'C', 'D'][['1', '2', '3', '4'].indexOf(k)] || k;
+          const shown = ['A', 'B', 'C', 'D'][['1', '2', '3', '4'].indexOf(k)] || k;
+          const di = ['A', 'B', 'C', 'D'].indexOf(shown);
+          const opt = (q.perm && q.perm[di]) ? q.perm[di] : shown;
           const btn = app.querySelector(`.opt[data-k="${opt}"]`);
           if (btn) btn.click();
         }
@@ -1465,6 +2100,20 @@
     });
 
     render();
+
+    /* ---------- 字体：等首屏画完再插入样式表，启动期不抢带宽 ---------- */
+    const FONT_CSS = 'https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600&family=Noto+Sans+SC:wght@400;500&display=swap';
+    (function loadFonts() {
+      const add = () => {
+        if (document.getElementById('fontCss')) return;
+        const l = document.createElement('link');
+        l.id = 'fontCss'; l.rel = 'stylesheet'; l.href = FONT_CSS;
+        document.head.appendChild(l);
+      };
+      const idle = window.requestIdleCallback ? () => window.requestIdleCallback(add, { timeout: 1200 }) : () => setTimeout(add, 0);
+      if (document.readyState === 'complete') idle();
+      else window.addEventListener('load', idle, { once: true });
+    })();
   </script>
 </body>
 
